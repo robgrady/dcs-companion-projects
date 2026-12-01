@@ -120,3 +120,4 @@ Chronological record of autonomous DCS World companion projects.
 - 2026-11-28 — `2026-11-28-walleye-wire` — Offline A-6E Walleye II loadout gate and contrast-track rehearsal with noisy video, dropout handling, smoothness scoring, saved runs, keyboard, pointer, and touch controls.
 - 2026-11-29 — `2026-11-29-torque-sentinel` — Offline AH-64D power-discipline trainer with six-phase torque cues, continuous overtorque timing, dual-engine instruments, persistent evidence, event-wire copying, and printing.
 - 2026-11-30 — `2026-11-30-nine-line-relay` — Offline DCS CAS scratchpad and readback trainer with paced fictional traffic, nine-line comparison, critical-field grading, local history, card copying, and printing.
+- 2026-12-01 — `2026-12-01-drop-contract` — Offline aerial-delivery rehearsal desk with transparent release geometry, wind-drift estimates, crew-call countdowns, timed debriefs, local persistence, backup, and printing.
