@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Shadow Split — DCS Performance Isolator</title>
+<style>
+:root{
+  --bg:#0c0f10;--panel:#14191a;--panel2:#1a2021;--ink:#edf1eb;--muted:#9da8a2;
+  --line:#303939;--accent:#e7b34b;--accent2:#ffe09a;--good:#76c893;--bad:#ed7b6f;--info:#78a9cf;
+  --r:10px;--shadow:0 18px 45px rgba(0,0,0,.24);--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:Arial,"Helvetica Neue",Helvetica,sans-serif;
+}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--ink);font-family:var(--sans)}body{margin:0;min-height:100vh;background:linear-gradient(180deg,#101516 0,#0c0f10 420px)}
+button,input,select,textarea{font:inherit}button,input,select,textarea{border:1px solid var(--line);border-radius:7px;background:#0e1213;color:var(--ink)}
+button{min-height:44px;padding:.7rem .9rem;cursor:pointer;font-weight:700}button:hover{border-color:#65706c;background:#171d1e}button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);color:#17130a;border-color:var(--accent)}button.primary:hover{background:#f2c362}button.quiet{background:transparent}.danger{color:#ffaaa1}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}input,select,textarea{width:100%;padding:.68rem .72rem;min-height:44px}textarea{min-height:78px;resize:vertical}
+label{display:grid;gap:.38rem;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}input::placeholder,textarea::placeholder{color:#69736f}
+.topbar{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(12,15,16,.94);backdrop-filter:blur(12px)}
+.topbar-inner{max-width:1500px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.8rem 1rem}.brand{display:flex;align-items:center;gap:.8rem;min-width:0}.mark{width:34px;height:34px;border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent);font:700 .75rem var(--mono);transform:rotate(-2deg)}
+.brand strong{display:block;letter-spacing:.06em}.brand small{display:block;color:var(--muted)}.top-actions{margin-left:auto;display:flex;gap:.5rem}.top-actions button{min-height:38px;padding:.45rem .7rem}
+.shell{max-width:1500px;margin:auto;padding:1.15rem;display:grid;grid-template-columns:300px minmax(0,1fr) 330px;gap:1rem;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}.pad{padding:1rem}.panel h2,.panel h3{margin:0}.panel-head{padding:.85rem 1rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:.8rem}.panel-head p{margin:.22rem 0 0;color:var(--muted);font-size:.82rem}
+.eyebrow{font:700 .7rem var(--mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase}.stack{display:grid;gap:.9rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.rule{height:1px;background:var(--line);margin:.25rem 0}.micro{font-size:.76rem;color:var(--muted);line-height:1.45}.mono{font-family:var(--mono)}
+.contract-status{display:flex;align-items:center;gap:.55rem;font-size:.8rem;color:var(--muted)}.dot{width:9px;height:9px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 3px rgba(237,123,111,.12)}.dot.ready{background:var(--good);box-shadow:0 0 0 3px rgba(118,200,147,.12)}
+.matrix-wrap{overflow:auto}.matrix{width:100%;border-collapse:collapse;min-width:820px}.matrix th{position:sticky;top:0;background:#101516;color:var(--muted);font:700 .69rem var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:.72rem .65rem;border-bottom:1px solid var(--line)}.matrix td{padding:.6rem .65rem;border-bottom:1px solid #252c2c;vertical-align:middle}.matrix tr:last-child td{border-bottom:0}.matrix tr.active{background:rgba(231,179,75,.06)}.matrix tr.done{background:rgba(118,200,147,.035)}
+.condition{display:flex;align-items:center;gap:.55rem;white-space:nowrap}.run-id{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:5px;font:700 .73rem var(--mono);color:var(--muted)}.factor{font-size:.78rem}.factor strong{display:block;color:var(--ink)}.factor span{color:var(--muted)}
+.matrix input[type=number]{width:88px;min-height:38px;padding:.45rem}.matrix input[type=text]{min-width:130px;min-height:38px;padding:.45rem}.check{width:24px;height:24px;accent-color:var(--accent)}
+.queuebar{display:flex;gap:.6rem;align-items:center;padding:1rem;border-top:1px solid var(--line);flex-wrap:wrap}.queuebar .next{margin-right:auto}.queuebar strong{font-size:.86rem}.queuebar span{color:var(--muted);font-size:.78rem}
+.progress{height:5px;background:#252c2c}.progress>span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.scoreboard{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}.score{padding:.9rem;border-right:1px solid var(--line);min-width:0}.score:last-child{border-right:0}.score span{display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em}.score strong{display:block;margin-top:.35rem;font:700 1.15rem var(--mono);white-space:nowrap}.score strong.good{color:var(--good)}.score strong.bad{color:var(--bad)}
+.heatmap{display:grid;grid-template-columns:72px repeat(4,1fr);gap:5px;align-items:stretch}.heatmap .axis{display:grid;place-items:center;color:var(--muted);font:700 .64rem var(--mono);text-align:center;min-height:44px}.cell{min-height:58px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;text-align:center;background:#111617;padding:.25rem}.cell strong{font:700 .92rem var(--mono)}.cell span{display:block;font-size:.63rem;color:var(--muted);margin-top:.2rem}.cell.hot{background:rgba(237,123,111,.11);border-color:rgba(237,123,111,.55)}.cell.warm{background:rgba(231,179,75,.09);border-color:rgba(231,179,75,.45)}.cell.cool{background:rgba(118,200,147,.08);border-color:rgba(118,200,147,.38)}
+.diagnosis{padding:1rem;display:grid;gap:.75rem}.callout{border-top:2px solid var(--accent);padding-top:.8rem}.callout strong{font-size:1rem}.callout p{margin:.4rem 0 0;color:var(--muted);font-size:.84rem;line-height:1.5}.evidence{display:grid;gap:.45rem}.evidence-row{display:flex;justify-content:space-between;gap:1rem;padding:.52rem 0;border-bottom:1px solid #252c2c;font-size:.78rem}.evidence-row:last-child{border-bottom:0}.evidence-row span{color:var(--muted)}
+.action-list{counter-reset:item;display:grid;gap:.55rem}.action-item{display:grid;grid-template-columns:25px 1fr;gap:.55rem;align-items:start;font-size:.8rem;line-height:1.4}.action-item:before{counter-increment:item;content:counter(item);width:23px;height:23px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font:700 .68rem var(--mono);color:var(--accent)}
+.toast{position:fixed;right:1rem;bottom:1rem;z-index:50;background:#edf1eb;color:#101414;padding:.8rem 1rem;border-radius:7px;box-shadow:0 15px 40px rgba(0,0,0,.4);font-weight:700;transform:translateY(140%);transition:transform .22s ease}.toast.show{transform:translateY(0)}
+.empty{color:var(--muted);font-size:.82rem;line-height:1.5;padding:.4rem 0}.kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:.12rem .3rem;font:700 .68rem var(--mono);color:var(--muted)}
+@media(max-width:1180px){.shell{grid-template-columns:280px 1fr}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1rem}.right>.panel{height:100%}}
+@media(max-width:780px){.shell{display:block;padding:.7rem}.shell>.panel{margin-bottom:.7rem}.right{display:block}.right>.panel{margin-bottom:.7rem}.topbar-inner{align-items:flex-start}.top-actions{display:grid;grid-template-columns:1fr 1fr}.brand small{display:none}.scoreboard{grid-template-columns:1fr 1fr}.score:nth-child(2){border-right:0}.score:nth-child(-n+2){border-bottom:1px solid var(--line)}.two{grid-template-columns:1fr}.heatmap{grid-template-columns:58px repeat(4,minmax(64px,1fr));overflow:auto}.top-actions .hide-mobile{display:none}}
+@media print{body{background:#fff;color:#111}.topbar,.left,.queuebar,.toast{display:none!important}.shell{display:block;max-width:none;padding:0}.panel{box-shadow:none;border:1px solid #aaa;background:#fff;margin-bottom:14px}.right{display:block}.matrix{min-width:0}.matrix th{position:static;background:#eee;color:#222}.matrix td{border-color:#ccc}.matrix input{border:0;background:transparent;color:#111;padding:0}.matrix tr{background:#fff!important}.panel-head p,.micro,.score span,.factor span,.callout p,.evidence-row span{color:#444}.cell{background:#fff!important;color:#111}.cell span{color:#555}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><div class="mark" aria-hidden="true">S/S</div><div><strong>SHADOW SPLIT</strong><small>DCS controlled performance isolator</small></div></div>
+    <div class="top-actions">
+      <button class="quiet hide-mobile" id="exportJson">Export JSON</button>
+      <button class="quiet hide-mobile" id="exportCsv">Export CSV</button>
+      <button class="quiet" id="printBtn">Print brief</button>
+      <button class="quiet danger" id="resetBtn">Reset</button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <aside class="panel left" aria-labelledby="contractTitle">
+    <div class="panel-head"><div><div class="eyebrow">01 / Lock variables</div><h2 id="contractTitle">Test contract</h2></div><div class="contract-status"><span class="dot" id="contractDot"></span><span id="contractState">Incomplete</span></div></div>
+    <form class="pad stack" id="contractForm">
+      <label>DCS version<input id="version" placeholder="e.g. 2.9.32.30490" autocomplete="off"></label>
+      <div class="two">
+        <label>Render mode<select id="renderMode"><option>2D monitor</option><option>VR</option><option>Triple-screen</option></select></label>
+        <label>Target FPS<input id="targetFps" type="number" min="1" max="500" value="60"></label>
+      </div>
+      <label>Resolution / headset<input id="resolution" placeholder="e.g. 3440×1440 or Quest 3" autocomplete="off"></label>
+      <div class="rule"></div>
+      <label>Baseline module<input id="baseModule" value="F-14B" autocomplete="off"></label>
+      <label>Suspect module<input id="suspectModule" value="F-14B(U)" autocomplete="off"></label>
+      <label>Light scene<input id="lightScene" value="Free flight / altitude" autocomplete="off"></label>
+      <label>Loaded scene<input id="loadedScene" value="Supercarrier deck" autocomplete="off"></label>
+      <div class="two">
+        <label>Low shadow<select id="lowShadow"><option>Flat only</option><option>Off</option><option>Low</option></select></label>
+        <label>High shadow<select id="highShadow"><option>Medium</option><option>High</option><option>Ultra</option></select></label>
+      </div>
+      <label>Locked settings / method<textarea id="method" placeholder="Same mission time, weather, camera, mirrors, traffic, warm-up duration…"></textarea></label>
+      <p class="micro">Change only the three named factors: module, scene load, and shadow setting. Use the same camera view and observation window for all eight runs.</p>
+    </form>
+  </aside>
+
+  <section class="panel center" aria-labelledby="queueTitle">
+    <div class="panel-head"><div><div class="eyebrow">02 / Fly the matrix</div><h2 id="queueTitle">Eight-run queue</h2><p>One controlled run per factor combination. Repeat the whole matrix if results are noisy.</p></div><span class="mono micro" id="completionLabel">0 / 8 complete</span></div>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead><tr><th>Done</th><th>Run</th><th>Aircraft</th><th>Scene</th><th>Shadows</th><th>Avg FPS</th><th>1% low</th><th>Observation</th></tr></thead>
+        <tbody id="runRows"></tbody>
+      </table>
+    </div>
+    <div class="queuebar">
+      <div class="next"><strong id="nextTitle">Next: Run 01</strong><br><span id="nextDetail">Complete the contract, then record a stable sample.</span></div>
+      <button id="focusNext">Focus next field</button>
+      <button class="primary" id="completeNext">Mark next complete</button>
+    </div>
+  </section>
+
+  <aside class="right stack" aria-label="Analysis">
+    <section class="panel" aria-labelledby="readoutTitle">
+      <div class="panel-head"><div><div class="eyebrow">03 / Read the split</div><h2 id="readoutTitle">Factor effects</h2></div></div>
+      <div class="scoreboard">
+        <div class="score"><span>Module</span><strong id="moduleEffect">—</strong></div>
+        <div class="score"><span>Scene</span><strong id="sceneEffect">—</strong></div>
+        <div class="score"><span>Shadows</span><strong id="shadowEffect">—</strong></div>
+        <div class="score"><span>Worst pair</span><strong id="interactionEffect">—</strong></div>
+      </div>
+      <div class="pad">
+        <div class="heatmap" id="heatmap" aria-label="Average FPS matrix"></div>
+        <p class="micro">Cells compare average FPS. Color is judged against your target, not against a universal benchmark.</p>
+      </div>
+      <div class="diagnosis">
+        <div class="callout"><strong id="diagnosisTitle">Awaiting evidence</strong><p id="diagnosisBody">Complete all eight runs to separate module cost from scene load, shadow cost, and their combined interaction.</p></div>
+        <div class="evidence" id="evidence"></div>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="actionTitle">
+      <div class="panel-head"><div><div class="eyebrow">04 / Act on evidence</div><h2 id="actionTitle">Next test</h2></div></div>
+      <div class="pad"><div class="action-list" id="actions"><div class="empty">Actions appear after the matrix is complete. Shadow Split recommends a narrow follow-up; it does not pretend to identify engine or hardware causes from FPS alone.</div></div></div>
+    </section>
+  </aside>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+const KEY='dcs-shadow-split-v1';
+const factors=[];
+for(let module=0;module<2;module++) for(let scene=0;scene<2;scene++) for(let shadow=0;shadow<2;shadow++) factors.push({module,scene,shadow});
+const ids=['version','renderMode','targetFps','resolution','baseModule','suspectModule','lightScene','loadedScene','lowShadow','highShadow','method'];
+const $=id=>document.getElementById(id);
+const blankRuns=()=>factors.map(()=>({avg:'',low:'',note:'',done:false}));
+let state={runs:blankRuns()};
+function esc(v){return String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function load(){try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.runs)){state=saved;ids.forEach(id=>{if(saved.contract?.[id]!==undefined) $(id).value=saved.contract[id]});}}catch(e){console.warn('Saved state could not be loaded',e)}if(state.runs.length!==8)state.runs=blankRuns();}
+function contract(){return Object.fromEntries(ids.map(id=>[id,$(id).value]));}
+function save(){state.contract=contract();localStorage.setItem(KEY,JSON.stringify(state));}
+function labelFor(f){const c=contract();return {module:f.module?c.suspectModule:c.baseModule,scene:f.scene?c.loadedScene:c.lightScene,shadow:f.shadow?c.highShadow:c.lowShadow};}
+function renderRows(){const body=$('runRows');body.innerHTML=factors.map((f,i)=>{const l=labelFor(f),r=state.runs[i];return `<tr class="${r.done?'done':''}" data-row="${i}"><td><input class="check" type="checkbox" aria-label="Run ${i+1} complete" data-k="done" data-i="${i}" ${r.done?'checked':''}></td><td><span class="run-id">${String(i+1).padStart(2,'0')}</span></td><td><div class="factor"><strong>${esc(l.module)}</strong><span>${f.module?'suspect':'baseline'}</span></div></td><td><div class="factor"><strong>${esc(l.scene)}</strong><span>${f.scene?'loaded':'light'}</span></div></td><td><div class="factor"><strong>${esc(l.shadow)}</strong><span>${f.shadow?'high':'low'}</span></div></td><td><input type="number" min="1" max="500" step="0.1" inputmode="decimal" aria-label="Run ${i+1} average FPS" data-k="avg" data-i="${i}" value="${esc(r.avg)}"></td><td><input type="number" min="0" max="500" step="0.1" inputmode="decimal" aria-label="Run ${i+1} one percent low FPS" data-k="low" data-i="${i}" value="${esc(r.low)}"></td><td><input type="text" aria-label="Run ${i+1} observation" placeholder="stutter, spike, stable…" data-k="note" data-i="${i}" value="${esc(r.note)}"></td></tr>`}).join('');
+body.querySelectorAll('input').forEach(el=>el.addEventListener(el.type==='checkbox'?'change':'input',e=>{const i=+e.target.dataset.i,k=e.target.dataset.k;state.runs[i][k]=k==='done'?e.target.checked:e.target.value;if(k==='avg'&&e.target.value==='')state.runs[i].done=false;save();refresh(false)}));}
+function nums(filter){return factors.map((f,i)=>({f,v:parseFloat(state.runs[i].avg)})).filter(x=>Number.isFinite(x.v)&&filter(x.f)).map(x=>x.v)}
+const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:NaN;
+function effect(key){return mean(nums(f=>f[key]===1))-mean(nums(f=>f[key]===0))}
+function fmt(v){return Number.isFinite(v)?`${v>=0?'+':''}${v.toFixed(1)}`:'—'}
+function setEffect(id,v){const el=$(id);el.textContent=fmt(v);el.className=Number.isFinite(v)?(v<-3?'bad':v>3?'good':''):''}
+function analysis(){
+ const complete=state.runs.every(r=>r.done&&Number.isFinite(parseFloat(r.avg)));
+ const me=effect('module'),se=effect('scene'),sh=effect('shadow');
+ setEffect('moduleEffect',me);setEffect('sceneEffect',se);setEffect('shadowEffect',sh);
+ const baseHeavy=mean(nums(f=>f.module===0&&f.scene===1&&f.shadow===1));
+ const suspectHeavy=mean(nums(f=>f.module===1&&f.scene===1&&f.shadow===1));
+ const interaction=suspectHeavy-baseHeavy;
+ setEffect('interactionEffect',interaction);
+ renderHeatmap();
+ if(!complete){$('diagnosisTitle').textContent='Awaiting evidence';$('diagnosisBody').textContent='Complete all eight runs to separate module cost from scene load, shadow cost, and their combined interaction.';$('evidence').innerHTML='';$('actions').innerHTML='<div class="empty">Actions appear after the matrix is complete. Shadow Split recommends a narrow follow-up; it does not pretend to identify engine or hardware causes from FPS alone.</div>';return;}
+ const candidates=[['module',me],['scene',se],['shadows',sh]].sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+ const dominant=candidates[0],target=+contract().targetFps||60,worst=Math.min(...state.runs.map(r=>+r.avg));
+ let title='',body='',actions=[];
+ if(Math.abs(dominant[1])<3){title='No dominant main effect';body='The three controlled factors each moved average FPS by less than 3 FPS. The next useful step is repetition, not a settings overhaul.';actions=['Repeat the eight-run matrix once using the same observation window.','Compare run-to-run spread before changing another setting.','If lows remain unstable, record frametime evidence with a dedicated profiler.'];}
+ else if(dominant[0]==='module'){title='Module-specific penalty leads';body=`The suspect module averaged ${Math.abs(me).toFixed(1)} FPS ${me<0?'lower':'higher'} than the baseline across matched scenes and shadow settings.`;actions=['Repeat the two modules in the same light scene to confirm the gap.','Keep shadows fixed at the low setting during the confirmation pair.','Attach the exported matrix, exact DCS version, mission, and hardware details to any support report.'];}
+ else if(dominant[0]==='scene'){title='Scene load leads';body=`The loaded scene averaged ${Math.abs(se).toFixed(1)} FPS ${se<0?'lower':'higher'} than the light scene across both modules and shadow settings.`;actions=['Duplicate the loaded mission and remove one object class at a time.','Keep aircraft, weather, time, camera, and shadow setting fixed.','Stop when one removal creates a repeatable recovery; record that boundary.'];}
+ else {title='Shadow setting leads';body=`The high shadow setting averaged ${Math.abs(sh).toFixed(1)} FPS ${sh<0?'lower':'higher'} than the low setting across matched modules and scenes.`;actions=['Run a low / medium / high shadow ladder in the worst scene.','Hold cockpit view, mission time, and visible units constant.','Choose the highest setting that keeps the 1% low above your comfort floor.'];}
+ if(interaction<-5){title='Combined-condition penalty detected';body=`The suspect module in the loaded scene at high shadows trails the matched baseline by ${Math.abs(interaction).toFixed(1)} FPS. The combination is more operationally important than a single global average.`;actions=['Re-run only the two loaded-scene / high-shadow cells twice.','Then change shadows only, leaving the suspect module and loaded scene fixed.','Report both matched pairs; avoid mixing results from different missions or camera views.'];}
+ $('diagnosisTitle').textContent=title;$('diagnosisBody').textContent=body;
+ $('evidence').innerHTML=`<div class="evidence-row"><span>Worst measured average</span><strong class="mono">${worst.toFixed(1)} FPS</strong></div><div class="evidence-row"><span>Target margin</span><strong class="mono">${fmt(worst-target)} FPS</strong></div><div class="evidence-row"><span>Dominant main effect</span><strong>${esc(dominant[0])}</strong></div>`;
+ $('actions').innerHTML=actions.map(a=>`<div class="action-item">${esc(a)}</div>`).join('');
+}
+function renderHeatmap(){const c=contract(),target=+c.targetFps||60;let html='<div></div><div class="axis">BASE<br>LIGHT<br>LOW</div><div class="axis">BASE<br>LOADED<br>HIGH</div><div class="axis">SUSPECT<br>LIGHT<br>LOW</div><div class="axis">SUSPECT<br>LOADED<br>HIGH</div>';
+ const picks=[0,3,4,7];
+ html+='<div class="axis">AVG FPS</div>'+picks.map(i=>{const v=parseFloat(state.runs[i].avg),cls=!Number.isFinite(v)?'':v>=target?'cool':v>=target*.8?'warm':'hot';return `<div class="cell ${cls}"><div><strong>${Number.isFinite(v)?v.toFixed(1):'—'}</strong><span>RUN ${String(i+1).padStart(2,'0')}</span></div></div>`}).join('');
+ $('heatmap').innerHTML=html;}
+function refresh(rebuild=true){if(rebuild)renderRows();const done=state.runs.filter(r=>r.done&&Number.isFinite(parseFloat(r.avg))).length;$('completionLabel').textContent=`${done} / 8 complete`;$('progressBar').style.width=`${done/8*100}%`;
+ const next=state.runs.findIndex(r=>!r.done);document.querySelectorAll('#runRows tr').forEach((tr,i)=>tr.classList.toggle('active',i===next));
+ if(next<0){$('nextTitle').textContent='Matrix complete';$('nextDetail').textContent='Review the split, then export the evidence.';$('completeNext').disabled=true;$('focusNext').disabled=true;}else{const l=labelFor(factors[next]);$('nextTitle').textContent=`Next: Run ${String(next+1).padStart(2,'0')} — ${l.module}`;$('nextDetail').textContent=`${l.scene} · ${l.shadow}`;$('completeNext').disabled=false;$('focusNext').disabled=false;}
+ const c=contract(),ready=c.version.trim()&&c.resolution.trim()&&c.baseModule.trim()&&c.suspectModule.trim()&&c.lightScene.trim()&&c.loadedScene.trim();$('contractDot').classList.toggle('ready',!!ready);$('contractState').textContent=ready?'Locked':'Incomplete';analysis();}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},100)}
+$('contractForm').addEventListener('input',()=>{save();refresh(true)});
+$('focusNext').addEventListener('click',()=>{const i=state.runs.findIndex(r=>!r.done);if(i>=0){const el=document.querySelector(`[data-i="${i}"][data-k="avg"]`);el.focus();el.scrollIntoView({block:'center',behavior:'smooth'})}});
+$('completeNext').addEventListener('click',()=>{const i=state.runs.findIndex(r=>!r.done);if(i<0)return;const avg=parseFloat(state.runs[i].avg);if(!Number.isFinite(avg)){toast('Enter average FPS before completing the run.');document.querySelector(`[data-i="${i}"][data-k="avg"]`).focus();return}state.runs[i].done=true;save();refresh(true);toast(`Run ${String(i+1).padStart(2,'0')} recorded.`)});
+$('exportJson').addEventListener('click',()=>{save();download(`shadow-split-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(state,null,2),'application/json');toast('JSON evidence exported.')});
+$('exportCsv').addEventListener('click',()=>{const rows=[['run','module','scene','shadows','average_fps','one_percent_low','complete','observation']];factors.forEach((f,i)=>{const l=labelFor(f),r=state.runs[i];rows.push([i+1,l.module,l.scene,l.shadow,r.avg,r.low,r.done,r.note])});const q=v=>`"${String(v??'').replaceAll('"','""')}"`;download(`shadow-split-${new Date().toISOString().slice(0,10)}.csv`,rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv');toast('CSV matrix exported.')});
+$('printBtn').addEventListener('click',()=>window.print());
+$('resetBtn').addEventListener('click',()=>{if(!confirm('Clear the contract and all eight runs?'))return;localStorage.removeItem(KEY);state={runs:blankRuns()};ids.forEach(id=>{if(id==='targetFps')$(id).value=60;else if(id==='baseModule')$(id).value='F-14B';else if(id==='suspectModule')$(id).value='F-14B(U)';else if(id==='lightScene')$(id).value='Free flight / altitude';else if(id==='loadedScene')$(id).value='Supercarrier deck';else if(id==='renderMode')$(id).selectedIndex=0;else if(id==='lowShadow')$(id).selectedIndex=0;else if(id==='highShadow')$(id).selectedIndex=0;else $(id).value=''});refresh(true);toast('Test cleared.')});
+load();refresh(true);
+})();
+</script>
+</body>
+</html>
