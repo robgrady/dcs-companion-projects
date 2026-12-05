@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Rangewright — DCS Personal Training Range Builder</title>
+<style>
+:root{
+  --paper:#eee9dc;--sheet:#fffdf7;--sheet-2:#f7f3e8;--ink:#18201d;--muted:#68716b;--line:#c8c4b8;
+  --forest:#20392f;--forest-2:#315245;--orange:#d46f32;--orange-soft:#f5dfcf;--sand:#d8c79f;
+  --good:#2f6b4f;--warn:#966020;--bad:#9e3d35;--sky:#476f77;--shadow:0 14px 35px rgba(24,32,29,.12);
+  --radius:9px;--sans:"Avenir Next",Avenir,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}html{min-height:100%;background:var(--paper)}body{margin:0;min-height:100%;font-family:var(--sans);color:var(--ink);background:linear-gradient(90deg,rgba(32,57,47,.035) 1px,transparent 1px),var(--paper);background-size:28px 28px}
+button,input,textarea,select{font:inherit;color:inherit}button{min-height:44px;border:1px solid var(--line);border-radius:7px;background:var(--sheet);font-weight:750;cursor:pointer;padding:.64rem .85rem}button:hover{border-color:var(--forest);background:#f6f1e4}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}.primary{background:var(--forest);border-color:var(--forest);color:#fff}.primary:hover{background:var(--forest-2)}.accent{background:var(--orange);border-color:#b95723;color:#fff}.accent:hover{background:#bc5e2d}.danger{color:var(--bad)}.ghost{background:transparent;border-color:transparent}.small{min-height:36px;padding:.4rem .6rem;font-size:.78rem}
+header{background:var(--forest);color:#fff;border-bottom:5px solid var(--orange)}.topbar{max-width:1560px;margin:auto;padding:1rem 1.25rem;display:flex;gap:1rem;justify-content:space-between;align-items:center}.brand{display:flex;align-items:baseline;gap:.8rem}.brand h1{margin:0;font-size:1.45rem;letter-spacing:.055em;text-transform:uppercase}.brand span{font:700 .72rem var(--mono);letter-spacing:.1em;color:#d8e0dc}.top-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}.top-actions button{color:#fff;background:#2b493e;border-color:#5b746b}.top-actions button:hover{background:#3a5d50}
+.statusbar{max-width:1560px;margin:auto;display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:1px;background:#597067}.status-cell{background:var(--forest);padding:.63rem 1.25rem;min-width:0}.status-cell b{font:800 1.08rem var(--mono);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.status-cell span{font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;color:#bfcfc8}
+main{max-width:1560px;margin:auto;padding:1.15rem;display:grid;grid-template-columns:minmax(310px,.9fr) minmax(500px,1.45fr) minmax(290px,.8fr);gap:1rem;align-items:start}.panel{background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 0 rgba(24,32,29,.05);overflow:hidden}.panel-head{min-height:50px;padding:.8rem 1rem;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:.7rem}.panel-head h2{margin:0;font-size:.83rem;text-transform:uppercase;letter-spacing:.09em}.panel-body{padding:1rem}.stack{display:grid;gap:.85rem}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.72rem}.field.full{grid-column:1/-1}.field label{display:block;font-weight:800;font-size:.68rem;text-transform:uppercase;letter-spacing:.075em;margin-bottom:.32rem}.field input,.field select,.field textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;background:#fffefa;padding:.66rem .7rem}.field textarea{min-height:82px;resize:vertical;line-height:1.45}.field .hint{margin:.3rem 0 0;color:var(--muted);font-size:.7rem;line-height:1.4}.step-label{display:flex;align-items:center;gap:.55rem;font-size:.73rem;text-transform:uppercase;letter-spacing:.08em;font-weight:850;color:var(--forest);margin:.15rem 0 -.2rem}.step-label::before{content:attr(data-step);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--forest);color:#fff;font:800 .7rem var(--mono)}.rule{border:0;border-top:1px solid var(--line);margin:.2rem 0}.inline{display:flex;gap:.5rem}.inline>*{flex:1}.range-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.6rem}.range-row output{font:800 .8rem var(--mono);min-width:42px;text-align:right;color:var(--forest)}input[type=range]{accent-color:var(--orange);padding:0;border:0;background:transparent}.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:7px;overflow:hidden;gap:1px;background:var(--line)}.seg button{border:0;border-radius:0;min-height:40px;padding:.4rem;font-size:.7rem}.seg button[aria-pressed=true]{background:var(--forest);color:#fff}.form-actions{display:grid;grid-template-columns:1fr auto;gap:.55rem;padding-top:.2rem}
+.workspace{display:grid;gap:1rem}.board{background:#1e2d28;color:#edf1ed;position:relative;overflow:hidden}.board::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}.board-head{position:relative;padding:1rem 1.1rem;border-bottom:1px solid #4c5f58;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}.board-title .kicker{font:800 .65rem var(--mono);letter-spacing:.12em;color:#bdc9c3}.board-title h2{font-size:clamp(1.45rem,3vw,2.35rem);line-height:1.02;margin:.35rem 0 .25rem;letter-spacing:-.025em;text-wrap:balance}.board-title p{margin:0;color:#bdc9c3;font-size:.8rem}.readiness{border:1px solid #668077;border-radius:999px;padding:.42rem .65rem;font:800 .68rem var(--mono);white-space:nowrap}.readiness.good{background:#234d3c;color:#dff3e8}.readiness.warn{background:#5b4325;color:#ffe7c0}.readiness.bad{background:#5d2e2a;color:#ffe1dc}
+.range-map{position:relative;min-height:330px;padding:1.4rem;display:grid;grid-template-columns:110px 1fr 125px;gap:1rem;align-items:center}.node{position:relative;z-index:1;border:1px solid #71817b;background:#283b34;border-radius:8px;padding:.75rem;text-align:center;box-shadow:0 7px 18px rgba(0,0,0,.18)}.node b{display:block;font-size:.8rem}.node span{display:block;color:#b7c5bf;font:650 .66rem var(--mono);margin-top:.25rem}.spawn-node{border-color:#8ba197}.recovery-node{border-color:#b49374}.lane{position:relative;z-index:1;min-width:0}.lane-line{height:6px;background:repeating-linear-gradient(90deg,var(--orange),var(--orange) 18px,transparent 18px,transparent 30px);position:relative;margin:2rem 0}.lane-line::before,.lane-line::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:15px;height:15px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(212,111,50,.18)}.lane-line::before{left:0}.lane-line::after{right:0}.target-rack{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}.target{min-height:52px;border:1px solid #75867f;background:#334941;border-radius:5px;display:grid;place-items:center;text-align:center;font:750 .61rem var(--mono);color:#dbe4df;padding:.3rem}.target:nth-child(n+9){display:none}.target.threat{border-color:#c17a5b;color:#ffd5c1}.lane-meta{display:flex;justify-content:space-between;gap:.5rem;color:#b9c7c1;font:700 .65rem var(--mono);text-transform:uppercase}.rings{position:absolute;inset:16% 24%;border:1px dashed rgba(212,111,50,.35);border-radius:50%;pointer-events:none}.rings::before{content:"";position:absolute;inset:20%;border:1px dashed rgba(212,111,50,.25);border-radius:50%}.board-foot{position:relative;border-top:1px solid #4c5f58;padding:.72rem 1.1rem;display:flex;justify-content:space-between;gap:.8rem;color:#b9c7c1;font:650 .68rem var(--mono)}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.plan-section{border:1px solid var(--line);border-radius:7px;background:var(--sheet);overflow:hidden}.plan-section h3{margin:0;padding:.72rem .85rem;border-bottom:1px solid var(--line);background:var(--sheet-2);font-size:.76rem;text-transform:uppercase;letter-spacing:.08em}.plan-section ol,.plan-section ul{margin:0;padding:.8rem .8rem .9rem 2rem;font-size:.79rem;line-height:1.55}.plan-section li+li{margin-top:.34rem}.callout{padding:.8rem;border:1px solid #d9b37b;background:#fff2dd;border-radius:7px;font-size:.78rem;line-height:1.48}.callout strong{display:block;margin-bottom:.18rem}.output-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.issue-list{display:grid;gap:.5rem}.issue{border:1px solid var(--line);border-radius:7px;padding:.65rem .7rem;display:grid;grid-template-columns:12px 1fr;gap:.55rem;font-size:.75rem;line-height:1.42}.dot{width:9px;height:9px;border-radius:50%;margin-top:.22rem;background:var(--good)}.issue.warn .dot{background:var(--warn)}.issue.bad .dot{background:var(--bad)}.issue b{display:block}.issue span{color:var(--muted)}.saved-list{display:grid;gap:.55rem;max-height:360px;overflow:auto}.saved{border:1px solid var(--line);border-radius:7px;padding:.7rem;background:#fffefa}.saved.active{border-color:var(--orange);box-shadow:inset 3px 0 var(--orange)}.saved-top{display:flex;gap:.5rem;justify-content:space-between;align-items:flex-start}.saved h3{font-size:.82rem;margin:0}.saved p{font:650 .66rem var(--mono);color:var(--muted);margin:.26rem 0 .6rem}.saved-actions{display:flex;gap:.35rem}.empty{padding:1.35rem .75rem;text-align:center;color:var(--muted);font-size:.78rem;border:1px dashed var(--line);border-radius:7px}.library-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.notice{background:#ece8dc;border:1px solid var(--line);border-radius:7px;padding:.7rem;font-size:.73rem;line-height:1.45;color:#4e5954}.notice b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:.72rem 1rem;border-radius:7px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.18s ease;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}dialog{border:1px solid var(--line);border-radius:10px;padding:0;width:min(600px,calc(100vw - 2rem));background:var(--sheet);box-shadow:var(--shadow)}dialog::backdrop{background:rgba(19,27,24,.66)}.dialog-head,.dialog-actions{padding:1rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}.dialog-head{border-bottom:1px solid var(--line)}.dialog-head h2{margin:0;font-size:1rem}.dialog-body{padding:1rem}.dialog-actions{border-top:1px solid var(--line);justify-content:flex-end}footer{max-width:1560px;margin:0 auto 1.5rem;padding:0 1.15rem;color:var(--muted);font-size:.72rem;display:flex;justify-content:space-between;gap:1rem}
+@media(max-width:1180px){main{grid-template-columns:minmax(300px,.8fr) minmax(500px,1.2fr)}.side-panel{grid-column:1/-1}.side-panel .panel-body{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.saved-list{max-height:250px}}
+@media(max-width:800px){.topbar{align-items:flex-start}.brand{display:block}.brand span{display:block;margin-top:.3rem}.statusbar{grid-template-columns:1fr 1fr}.status-cell:first-child{grid-column:1/-1}.status-cell:nth-child(n+4){display:none}main{display:block;padding:.75rem}.panel{margin-bottom:.75rem}.plan-grid{grid-template-columns:1fr}.range-map{grid-template-columns:1fr;min-height:420px}.lane{order:2}.spawn-node{order:1}.recovery-node{order:3}.lane-line{transform:rotate(90deg);margin:2.5rem auto;width:110px}.lane-meta{justify-content:center;gap:1.2rem}.side-panel .panel-body{display:block}.saved-list{margin-top:.9rem}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.board-foot{display:block}.board-foot span{display:block;margin:.2rem 0}footer{display:block}}
+@media(max-width:500px){.top-actions button:nth-child(-n+2){display:none}.range-map{padding:.9rem}.target-rack{grid-template-columns:repeat(2,1fr)}.library-actions{grid-template-columns:1fr}.form-actions{grid-template-columns:1fr}.output-actions{display:grid}.output-actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{header,.config-panel,.side-panel,.output-actions,footer,.toast{display:none!important}body{background:#fff}.workspace{display:block}.panel,.plan-section{box-shadow:none;break-inside:avoid}.board{print-color-adjust:exact;-webkit-print-color-adjust:exact}.plan-grid{margin-top:1rem}.callout{margin-top:1rem}main{display:block;max-width:none;padding:0}.workspace>.panel{border:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand"><h1>Rangewright</h1><span>PERSONAL TRAINING RANGE BUILDER</span></div>
+    <div class="top-actions">
+      <button id="newBtn" type="button">New plan</button>
+      <button id="saveBtn" type="button">Save plan</button>
+      <button id="printBtn" type="button">Print build sheet</button>
+    </div>
+  </div>
+  <div class="statusbar" aria-label="Current plan summary">
+    <div class="status-cell"><b id="statusName">Untitled range</b><span>Mission recipe</span></div>
+    <div class="status-cell"><b id="statusDiscipline">Gunnery</b><span>Discipline</span></div>
+    <div class="status-cell"><b id="statusTransit">10 min</b><span>Transit budget</span></div>
+    <div class="status-cell"><b id="statusReps">6</b><span>Planned passes</span></div>
+    <div class="status-cell"><b id="statusReadiness">Needs 2 inputs</b><span>Readiness</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="panel config-panel" aria-labelledby="configTitle">
+    <div class="panel-head"><h2 id="configTitle">Range contract</h2><button id="resetDraftBtn" class="small ghost" type="button">Reset fields</button></div>
+    <div class="panel-body stack">
+      <div class="step-label" data-step="1">Identify the sortie</div>
+      <div class="form-grid">
+        <div class="field full"><label for="planName">Recipe name</label><input id="planName" autocomplete="off" value=""></div>
+        <div class="field"><label for="airframe">Aircraft / crew</label><input id="airframe" autocomplete="off" value=""></div>
+        <div class="field"><label for="mapName">Terrain / region</label><input id="mapName" autocomplete="off" value=""></div>
+        <div class="field"><label for="discipline">Training discipline</label><select id="discipline"><option>Gunnery</option><option>Rockets</option><option>Unguided bombs</option><option>Precision strike</option><option>Anti-armor</option><option>Air-to-air intercept</option><option>Helicopter hover fire</option><option>Navigation circuit</option></select></div>
+        <div class="field"><label for="spawn">Start state</label><select id="spawn"><option>Hot ramp</option><option>Cold ramp</option><option>Runway</option><option>Airborne</option></select></div>
+      </div>
+      <hr class="rule">
+      <div class="step-label" data-step="2">Constrain access</div>
+      <div class="form-grid">
+        <div class="field full"><label for="transit">Maximum one-way transit</label><div class="range-row"><input id="transit" type="range" min="2" max="30" step="1" value="10"><output id="transitOut" for="transit">10 min</output></div></div>
+        <div class="field"><label for="recovery">Recovery</label><select id="recovery"><option>Return to launch base</option><option>Recover near range</option><option>Airborne reset</option><option>End after final pass</option></select></div>
+        <div class="field"><label for="weather">Condition</label><select id="weather"><option>Clear baseline</option><option>Crosswind practice</option><option>Low visibility</option><option>Night / low light</option><option>User-defined weather</option></select></div>
+      </div>
+      <hr class="rule">
+      <div class="step-label" data-step="3">Build the lane</div>
+      <div class="form-grid">
+        <div class="field"><label for="targetSet">Target package</label><select id="targetSet"><option>Soft vehicles</option><option>Mixed vehicle column</option><option>Armored platoon</option><option>Static structures</option><option>Moving convoy</option><option>Airborne targets</option><option>Navigation gates</option></select></div>
+        <div class="field"><label for="targetCount">Target count</label><input id="targetCount" type="number" min="1" max="40" step="1" value="8"></div>
+        <div class="field full"><label>Lane pattern</label><div class="seg" role="group" aria-label="Lane pattern"><button type="button" data-pattern="Single lane" aria-pressed="true">Single</button><button type="button" data-pattern="Parallel lanes" aria-pressed="false">Parallel</button><button type="button" data-pattern="Carousel" aria-pressed="false">Carousel</button></div></div>
+        <div class="field"><label for="threat">Threat layer</label><select id="threat"><option>No threat</option><option>Passive emitters</option><option>Light defensive fire</option><option>Medium-range threat</option></select></div>
+        <div class="field"><label for="resetMethod">Reset method</label><select id="resetMethod"><option>Manual mission restart</option><option>Late activation copies</option><option>Trigger-switched groups</option><option>No reset; finite set</option></select></div>
+        <div class="field full"><label for="repetitions">Planned passes</label><div class="range-row"><input id="repetitions" type="range" min="1" max="20" step="1" value="6"><output id="repetitionsOut" for="repetitions">6 passes</output></div></div>
+      </div>
+      <hr class="rule">
+      <div class="step-label" data-step="4">Define success</div>
+      <div class="form-grid">
+        <div class="field"><label for="success">Primary evidence</label><select id="success"><option>Hits per pass</option><option>Target effect</option><option>Release parameters held</option><option>Time to first valid attack</option><option>Survival and egress</option><option>Navigation gate accuracy</option></select></div>
+        <div class="field"><label for="standard">Minimum standard</label><input id="standard" value="4 of 6 valid passes" autocomplete="off"></div>
+        <div class="field full"><label for="notes">Mission-specific constraints</label><textarea id="notes"></textarea><p class="hint">Use exact range boundaries, prohibited weapons, or crew coordination rules from your own mission.</p></div>
+      </div>
+      <div class="form-actions"><button id="generateBtn" class="accent" type="button">Generate build sheet</button><button id="clearNotesBtn" type="button">Clear notes</button></div>
+    </div>
+  </section>
+
+  <section class="workspace" aria-label="Generated range plan">
+    <article class="panel board" aria-labelledby="boardTitle">
+      <div class="board-head">
+        <div class="board-title"><div class="kicker">RANGE BLUEPRINT / LIVE PREVIEW</div><h2 id="boardTitle">Untitled range</h2><p id="boardSubtitle">Add an aircraft and terrain to complete the contract.</p></div>
+        <span id="readinessPill" class="readiness bad">INCOMPLETE</span>
+      </div>
+      <div class="range-map" aria-label="Schematic range lane">
+        <div class="rings" id="threatRings" hidden></div>
+        <div class="node spawn-node"><b id="spawnNode">HOT RAMP</b><span id="airframeNode">AIRCRAFT TBD</span></div>
+        <div class="lane">
+          <div class="lane-meta"><span id="lanePattern">SINGLE LANE</span><span id="laneTransit">≤ 10 MIN TRANSIT</span></div>
+          <div class="lane-line"></div>
+          <div id="targetRack" class="target-rack"></div>
+        </div>
+        <div class="node recovery-node"><b id="recoveryNode">RETURN</b><span id="resetNode">MANUAL RESET</span></div>
+      </div>
+      <div class="board-foot"><span id="boardThreat">THREAT: NONE</span><span id="boardWeather">CONDITION: CLEAR BASELINE</span><span id="boardStandard">STANDARD: 4 OF 6 VALID PASSES</span></div>
+    </article>
+
+    <article class="panel" aria-labelledby="buildTitle">
+      <div class="panel-head"><h2 id="buildTitle">Mission Editor build sheet</h2><div class="output-actions"><button id="copyBtn" class="small" type="button">Copy text</button><button id="duplicateBtn" class="small" type="button">Duplicate</button></div></div>
+      <div class="panel-body stack">
+        <div id="criticalCallout" class="callout"><strong>Two identifiers are still open.</strong>Name the recipe and aircraft before treating this as a build contract.</div>
+        <div class="plan-grid">
+          <section class="plan-section"><h3>Build order</h3><ol id="buildOrder"></ol></section>
+          <section class="plan-section"><h3>Execution contract</h3><ol id="executionOrder"></ol></section>
+          <section class="plan-section"><h3>Object naming</h3><ul id="namingList"></ul></section>
+          <section class="plan-section"><h3>Proof gates</h3><ul id="proofList"></ul></section>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <aside class="panel side-panel" aria-labelledby="reviewTitle">
+    <div class="panel-head"><h2 id="reviewTitle">Review &amp; library</h2><span id="savedCount" class="small">0 saved</span></div>
+    <div class="panel-body stack">
+      <div>
+        <div class="step-label" data-step="✓">Readiness checks</div>
+        <div id="issueList" class="issue-list" style="margin-top:.65rem"></div>
+      </div>
+      <hr class="rule">
+      <div>
+        <div class="step-label" data-step="★">Saved recipes</div>
+        <div id="savedList" class="saved-list" style="margin-top:.65rem"></div>
+      </div>
+      <div class="library-actions"><button id="exportBtn" type="button">Export library</button><button id="importBtn" type="button">Import library</button></div>
+      <div class="notice"><b>Planning aid, not live mission control.</b>Rangewright generates a repeatable Mission Editor contract. It does not read or modify `.miz` files and does not invent map coordinates.</div>
+      <button id="deleteAllBtn" class="danger" type="button">Delete saved library</button>
+    </div>
+  </aside>
+</main>
+<footer><span>Offline companion • all plans stay in this browser unless exported</span><span id="saveState">Draft not yet saved</span></footer>
+
+<dialog id="importDialog">
+  <div class="dialog-head"><h2>Import Rangewright library</h2><button id="closeImportBtn" class="ghost small" type="button">Close</button></div>
+  <div class="dialog-body"><div class="field"><label for="importFile">Rangewright JSON export</label><input id="importFile" type="file" accept="application/json,.json"><p class="hint">Imported recipes are merged by ID; a matching ID is replaced by the imported version.</p></div></div>
+  <div class="dialog-actions"><button id="cancelImportBtn" type="button">Cancel</button></div>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+'use strict';
+const STORAGE='dcs-rangewright-v1';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const defaults={id:null,name:'',airframe:'',mapName:'',discipline:'Gunnery',spawn:'Hot ramp',transit:10,recovery:'Return to launch base',weather:'Clear baseline',targetSet:'Soft vehicles',targetCount:8,pattern:'Single lane',threat:'No threat',resetMethod:'Manual mission restart',repetitions:6,success:'Hits per pass',standard:'4 of 6 valid passes',notes:'',updated:null};
+let draft={...defaults};let library=[];let dirty=false;
+const fields=['name','airframe','mapName','discipline','spawn','transit','recovery','weather','targetSet','targetCount','threat','resetMethod','repetitions','success','standard','notes'];
+const ids={name:'planName',airframe:'airframe',mapName:'mapName',discipline:'discipline',spawn:'spawn',transit:'transit',recovery:'recovery',weather:'weather',targetSet:'targetSet',targetCount:'targetCount',threat:'threat',resetMethod:'resetMethod',repetitions:'repetitions',success:'success',standard:'standard',notes:'notes'};
+function uid(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function esc(v){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function cap(v){return String(v).toUpperCase()}
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1900)}
+function loadStorage(){try{const saved=JSON.parse(localStorage.getItem(STORAGE));if(saved&&Array.isArray(saved.library))library=saved.library.filter(x=>x&&x.id&&x.name);if(saved&&saved.draft)draft={...defaults,...saved.draft};}catch(e){console.warn('Saved Rangewright data could not be loaded.',e)}}
+function persist(){localStorage.setItem(STORAGE,JSON.stringify({version:1,draft,library}));}
+function syncFromForm(){fields.forEach(k=>{const el=$('#'+ids[k]);if(!el)return;draft[k]=['transit','targetCount','repetitions'].includes(k)?Number(el.value):el.value});draft.pattern=($$('[data-pattern]').find(b=>b.getAttribute('aria-pressed')==='true')||{}).dataset?.pattern||'Single lane';draft.updated=new Date().toISOString();dirty=true;persist();render();}
+function syncToForm(){fields.forEach(k=>{const el=$('#'+ids[k]);if(el)el.value=draft[k]});$$('[data-pattern]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pattern===draft.pattern)));dirty=false;render();}
+function checks(){const list=[];if(!draft.name.trim())list.push({level:'bad',title:'Name the recipe',text:'A stable name keeps exports and saved variants distinguishable.'});else list.push({level:'good',title:'Recipe identified',text:draft.name.trim()});if(!draft.airframe.trim())list.push({level:'bad',title:'Identify aircraft or crew',text:'The build sheet needs an accountable user and aircraft context.'});else list.push({level:'good',title:'Aircraft assigned',text:draft.airframe.trim()});if(!draft.mapName.trim())list.push({level:'warn',title:'Terrain is open',text:'Usable as a template, but not yet tied to a map or region.'});if(draft.targetCount<draft.repetitions&&draft.resetMethod==='No reset; finite set')list.push({level:'warn',title:'Finite target set may run short',text:`${draft.targetCount} targets support ${draft.repetitions} passes only if targets can be reused.`});if(draft.threat==='Medium-range threat'&&draft.weather!=='Clear baseline')list.push({level:'warn',title:'Two variables changed',text:'A medium threat plus degraded conditions weakens clean training evidence.'});if(draft.spawn==='Cold ramp'&&draft.transit>20)list.push({level:'warn',title:'High setup cost',text:'Cold start plus long transit may reduce repetitions per session.'});if(draft.resetMethod==='Trigger-switched groups'&&draft.targetCount>20)list.push({level:'warn',title:'Large trigger workload',text:'Consider late-activation copies or split lanes for easier debugging.'});if(!list.some(x=>x.level!=='good'))list.push({level:'good',title:'Contract is coherent',text:'No range-design conflicts detected.'});return list}
+function readiness(){const c=checks();const bad=c.filter(x=>x.level==='bad').length,warn=c.filter(x=>x.level==='warn').length;return bad?{label:'INCOMPLETE',cls:'bad',summary:`Needs ${bad} input${bad===1?'':'s'}`} : warn?{label:'REVIEW',cls:'warn',summary:`${warn} review cue${warn===1?'':'s'}`}:{label:'READY',cls:'good',summary:'Build-ready'}}
+function resetLabel(){return {'Manual mission restart':'MANUAL RESET','Late activation copies':'LATE-ACT COPIES','Trigger-switched groups':'TRIGGER SWITCH','No reset; finite set':'FINITE SET'}[draft.resetMethod]}
+function recoveryLabel(){return {'Return to launch base':'RETURN','Recover near range':'NEAR RECOVERY','Airborne reset':'AIR RESET','End after final pass':'END EXERCISE'}[draft.recovery]}
+function buildSteps(){
+ const base=draft.mapName.trim()||'chosen terrain';const who=draft.airframe.trim()||'assigned aircraft';const target=draft.targetSet.toLowerCase();
+ const steps=[`Create a new mission revision on ${base}; keep the training range isolated from unrelated mission logic.`,`Place the ${who} player/client group in a ${draft.spawn.toLowerCase()} state and confirm the route can reach the lane within ${draft.transit} minutes.`,`Create a clearly bounded ${draft.pattern.toLowerCase()} using ${draft.targetCount} ${target}; separate target groups by intended pass or reset cycle.`,`Add ${draft.threat.toLowerCase()} as its own named layer so threat difficulty can be enabled, disabled, or revised without touching the target package.`,resetBuildStep(),`Set ${draft.repetitions} planned passes and brief the evidence standard: ${draft.success.toLowerCase()} — ${draft.standard}.`,`Run one no-weapons proof flight to verify spawn, transit, lane orientation, reset behavior, and recovery before the scored session.`];
+ return steps;
+}
+function resetBuildStep(){return {'Manual mission restart':'Keep reset logic out of the mission; use a clean mission restart after each finite target cycle.','Late activation copies':`Create enough late-activation target copies to support ${draft.repetitions} passes, and activate only one copy per cycle.`,'Trigger-switched groups':`Use an explicit cycle flag to deactivate the spent target group and activate the next identically placed group.`,'No reset; finite set':`Treat the ${draft.targetCount} targets as finite; end the exercise when the package is exhausted.`}[draft.resetMethod]}
+function executionSteps(){const steps=[`Brief: ${draft.name.trim()||'range recipe'} / ${draft.discipline} / ${draft.weather.toLowerCase()}.`,`Launch ${draft.spawn.toLowerCase()}; abort the run if one-way transit exceeds ${draft.transit} minutes.`,`Complete a dry orientation pass before the first live or scored attack.`,`Fly up to ${draft.repetitions} passes. Record ${draft.success.toLowerCase()} after each pass; do not silently change the standard.`,`Use ${draft.resetMethod.toLowerCase()} between target cycles; confirm the active target set before recommitting.`,`Recover by “${draft.recovery}” and judge the sortie against “${draft.standard}.”`];if(draft.notes.trim())steps.push(`Honor mission constraint: ${draft.notes.trim()}`);return steps}
+function namingItems(){const slug=(draft.name.trim()||'RANGE').toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,18)||'RANGE';return [`Player group: ${slug}_PLAYER_01`,`Range boundary / reference: ${slug}_BOUNDARY`,`Target groups: ${slug}_TGT_01 … ${String(Math.max(1,Math.ceil(draft.targetCount/4))).padStart(2,'0')}`,`Threat layer: ${slug}_THREAT_01`,`Reset flag: ${slug}_CYCLE (if trigger logic is used)`,`Recovery point: ${slug}_RECOVERY`]}
+function proofItems(){return [`Player/client slot appears in the intended start state.`,`Measured one-way transit is at or below ${draft.transit} minutes.`,`All ${draft.targetCount} intended targets are visible, alive, and in the correct lane.`,`Threat layer is independently testable: ${draft.threat}.`,`Reset method completes one full cycle without duplicate active groups.`,`The result can be judged from ${draft.success.toLowerCase()} with no changed rules mid-sortie.`]}
+function renderList(el,items){el.innerHTML=items.map(x=>`<li>${esc(x)}</li>`).join('')}
+function renderTargets(){const count=Math.min(12,Math.max(1,draft.targetCount));const threat=draft.threat!=='No threat';$('#targetRack').innerHTML=Array.from({length:count},(_,i)=>`<div class="target ${threat&&i===count-1?'threat':''}">${threat&&i===count-1?'THREAT':`TGT ${String(i+1).padStart(2,'0')}`}</div>`).join('')}
+function renderIssues(){const c=checks();$('#issueList').innerHTML=c.map(x=>`<div class="issue ${x.level}"><span class="dot"></span><div><b>${esc(x.title)}</b><span>${esc(x.text)}</span></div></div>`).join('')}
+function renderLibrary(){const list=[...library].sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));$('#savedCount').textContent=`${list.length} saved`;$('#savedList').innerHTML=list.length?list.map(x=>`<article class="saved ${x.id===draft.id?'active':''}"><div class="saved-top"><div><h3>${esc(x.name)}</h3><p>${esc(x.airframe||'No aircraft')} · ${esc(x.discipline)} · ${x.repetitions} passes</p></div></div><div class="saved-actions"><button class="small" type="button" data-load="${x.id}">Load</button><button class="small" type="button" data-clone="${x.id}">Clone</button><button class="small danger" type="button" data-delete="${x.id}">Delete</button></div></article>`).join(''):`<div class="empty">No saved recipes. Complete a contract and choose “Save plan.”</div>`;$$('[data-load]').forEach(b=>b.onclick=()=>loadRecipe(b.dataset.load));$$('[data-clone]').forEach(b=>b.onclick=()=>cloneRecipe(b.dataset.clone));$$('[data-delete]').forEach(b=>b.onclick=()=>deleteRecipe(b.dataset.delete))}
+function render(){
+ const ready=readiness();const title=draft.name.trim()||'Untitled range';
+ $('#transitOut').textContent=`${draft.transit} min`;$('#repetitionsOut').textContent=`${draft.repetitions} passes`;
+ $('#statusName').textContent=title;$('#statusDiscipline').textContent=draft.discipline;$('#statusTransit').textContent=`${draft.transit} min`;$('#statusReps').textContent=draft.repetitions;$('#statusReadiness').textContent=ready.summary;
+ $('#boardTitle').textContent=title;$('#boardSubtitle').textContent=draft.airframe.trim()&&draft.mapName.trim()?`${draft.airframe.trim()} · ${draft.mapName.trim()} · ${draft.discipline}`:'Add an aircraft and terrain to complete the contract.';
+ $('#readinessPill').className=`readiness ${ready.cls}`;$('#readinessPill').textContent=ready.label;$('#spawnNode').textContent=cap(draft.spawn);$('#airframeNode').textContent=cap(draft.airframe.trim()||'AIRCRAFT TBD');$('#lanePattern').textContent=cap(draft.pattern);$('#laneTransit').textContent=`≤ ${draft.transit} MIN TRANSIT`;$('#recoveryNode').textContent=recoveryLabel();$('#resetNode').textContent=resetLabel();$('#threatRings').hidden=draft.threat==='No threat';$('#boardThreat').textContent=`THREAT: ${cap(draft.threat)}`;$('#boardWeather').textContent=`CONDITION: ${cap(draft.weather)}`;$('#boardStandard').textContent=`STANDARD: ${cap(draft.standard||'NOT SET')}`;
+ renderTargets();renderList($('#buildOrder'),buildSteps());renderList($('#executionOrder'),executionSteps());renderList($('#namingList'),namingItems());renderList($('#proofList'),proofItems());renderIssues();renderLibrary();
+ const bad=checks().filter(x=>x.level==='bad');$('#criticalCallout').innerHTML=bad.length?`<strong>${bad.length} required input${bad.length===1?' is':'s are'} still open.</strong>${esc(bad.map(x=>x.title).join(' · '))}`:`<strong>${ready.label==='READY'?'Build contract ready.':'Build contract needs a review pass.'}</strong>${ready.label==='READY'?'Save this recipe, then build in the listed order and finish with the no-weapons proof flight.':'Resolve the amber cues before locking the mission revision.'}`;
+ $('#saveState').textContent=draft.updated?`${dirty?'Draft autosaved':'Loaded'} · ${new Date(draft.updated).toLocaleString()}`:'Draft not yet saved';
+}
+function saveRecipe(){const bad=checks().filter(x=>x.level==='bad');if(bad.length){toast('Name the recipe and aircraft before saving.');return}draft.id=draft.id||uid();draft.updated=new Date().toISOString();const i=library.findIndex(x=>x.id===draft.id);if(i>=0)library[i]=structuredClone(draft);else library.push(structuredClone(draft));dirty=false;persist();render();toast(i>=0?'Saved recipe changes.':'Recipe added to the library.')}
+function loadRecipe(id){const item=library.find(x=>x.id===id);if(!item)return;draft={...defaults,...structuredClone(item)};syncToForm();persist();toast('Recipe loaded.')}
+function cloneRecipe(id=draft.id){const source=library.find(x=>x.id===id)||draft;draft={...structuredClone(source),id:null,name:(source.name||'Untitled')+' copy',updated:new Date().toISOString()};syncToForm();persist();toast('Editable copy created.')}
+function deleteRecipe(id){const item=library.find(x=>x.id===id);if(!item)return;if(!confirm(`Delete saved recipe “${item.name}”?`))return;library=library.filter(x=>x.id!==id);if(draft.id===id)draft.id=null;persist();render();toast('Saved recipe deleted.')}
+function newDraft(confirmFirst=true){if(confirmFirst&&dirty&&!confirm('Discard the current unsaved field changes?'))return;draft={...defaults,updated:new Date().toISOString()};syncToForm();persist();toast('New range contract ready.')}
+function planText(){return [`RANGEWRIGHT — PERSONAL TRAINING RANGE BUILD SHEET`,`Generated: ${new Date().toLocaleString()}`,`Recipe: ${draft.name||'Untitled range'}`,`Aircraft / crew: ${draft.airframe||'Open'}`,`Terrain / region: ${draft.mapName||'Open'}`,`Discipline: ${draft.discipline}`,`Start / recovery: ${draft.spawn} / ${draft.recovery}`,`Transit budget: ${draft.transit} minutes one way`,`Lane: ${draft.pattern}; ${draft.targetCount} × ${draft.targetSet}; ${draft.threat}`,`Reset: ${draft.resetMethod}`,`Condition: ${draft.weather}`,`Passes / standard: ${draft.repetitions} / ${draft.standard}`,`Evidence: ${draft.success}`,draft.notes?`Constraint: ${draft.notes}`:'',``,`BUILD ORDER`,...buildSteps().map((x,i)=>`${i+1}. ${x}`),``,`EXECUTION CONTRACT`,...executionSteps().map((x,i)=>`${i+1}. ${x}`),``,`OBJECT NAMING`,...namingItems().map(x=>`- ${x}`),``,`PROOF GATES`,...proofItems().map(x=>`[ ] ${x}`)].filter(x=>x!==undefined).join('\n')}
+function download(name,type,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},0)}
+fields.forEach(k=>{const el=$('#'+ids[k]);if(el)el.addEventListener(el.type==='range'?'input':'change',syncFromForm);if(el&&['text','textarea','number'].includes(el.type))el.addEventListener('input',syncFromForm)});
+$$('[data-pattern]').forEach(b=>b.addEventListener('click',()=>{$$('[data-pattern]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));syncFromForm()}));
+$('#generateBtn').onclick=()=>{syncFromForm();document.querySelector('.board').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});toast('Build sheet regenerated from the current contract.')};
+$('#clearNotesBtn').onclick=()=>{$('#notes').value='';syncFromForm();toast('Mission-specific constraints cleared.')};$('#saveBtn').onclick=saveRecipe;$('#newBtn').onclick=()=>newDraft(true);$('#resetDraftBtn').onclick=()=>newDraft(true);$('#duplicateBtn').onclick=()=>cloneRecipe();$('#printBtn').onclick=()=>window.print();
+$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(planText());toast('Build sheet copied.')}catch(e){download('rangewright-build-sheet.txt','text/plain',planText());toast('Clipboard unavailable; text file downloaded.')}};
+$('#exportBtn').onclick=()=>{if(!library.length){toast('Save at least one recipe before exporting.');return}download('rangewright-library.json','application/json',JSON.stringify({app:'Rangewright',version:1,exported:new Date().toISOString(),library},null,2));toast('Library export created.')};
+$('#importBtn').onclick=()=>$('#importDialog').showModal();$('#closeImportBtn').onclick=$('#cancelImportBtn').onclick=()=>$('#importDialog').close();
+$('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.app!=='Rangewright'||!Array.isArray(data.library))throw new Error('Unexpected format');const map=new Map(library.map(x=>[x.id,x]));data.library.filter(x=>x&&x.id&&x.name).forEach(x=>map.set(x.id,{...defaults,...x}));library=[...map.values()];persist();render();$('#importDialog').close();toast(`${data.library.length} imported recipe${data.library.length===1?'':'s'} processed.`)}catch(err){toast('That file is not a valid Rangewright export.')}finally{e.target.value=''}});
+$('#deleteAllBtn').onclick=()=>{if(!library.length)return;if(confirm('Delete the entire saved Rangewright library? The current draft will remain.')){library=[];draft.id=null;persist();render();toast('Saved library deleted.')}};
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveRecipe()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='p'){e.preventDefault();window.print()}});
+loadStorage();syncToForm();
+})();
+</script>
+</body>
+</html>

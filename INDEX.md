@@ -124,3 +124,4 @@ Chronological record of autonomous DCS World companion projects.
 - 2026-12-02 — `2026-12-02-yardstick-63` — Offline A/A TACAN pairing and rendezvous desk with 63-channel assignment, slant-range geometry, closure timing, execution logging, recall drills, persistence, export, and printing.
 - 2026-12-03 — `2026-12-03-shadow-split` — Offline eight-run DCS performance isolator that separates module, scene-load, and shadow-setting effects with persistent evidence, diagnosis, export, and printing.
 - 2026-12-04 — `2026-12-04-airfield-sweep` — Offline coalition-assignment execution desk with bulk roster planning, a keyboard-driven Mission Editor sweep, applied-state tracking, undo, local persistence, exports, and printing.
+- 2026-12-05 — `2026-12-05-rangewright` — Offline personal training-range builder with transit constraints, lane and target planning, reset logic, Mission Editor build sheets, saved recipes, export, and printing.
