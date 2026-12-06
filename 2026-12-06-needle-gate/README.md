@@ -22,7 +22,7 @@ Keyboard shortcuts outside form fields: **Space** starts or pauses the timer; **
 
 ## Why this project now
 
-Recent community discussion showed a strong F-104 signal: Aerges identifies the F-104 as its next DCS product, Eagle Dynamics' December 4 newsletter coverage prompted immediate discussion of an approaching release, and r/hoggit users repeatedly framed the appeal in terms of a distinctive, demanding flight experience—especially zoom-climb performance, fuel consequences, and unforgiving handling. That combination suggested a useful companion should help pilots gather disciplined evidence without inventing pre-release numbers.
+Recent community discussion showed a strong F-104 signal: Aerges identifies the F-104 as its next DCS product, late-November teaser discussion intensified at the same time as a numbered screenshot sequence began in early December, and r/hoggit users repeatedly framed the appeal in terms of a distinctive, demanding flight experience—especially zoom-climb performance, fuel consequences, and unforgiving handling. That combination suggested a useful companion should help pilots gather disciplined evidence without inventing pre-release numbers.
 
 Sources reviewed on **2026-12-06**:
 
@@ -30,8 +30,8 @@ Sources reviewed on **2026-12-06**:
 - Aerges Engineering, company page: https://aergesengineering.com/index.php/about-us/ — describes the F-104 as under development.
 - r/hoggit, “F-104 looks like it's near release,” posted 2026-12-04: https://www.reddit.com/r/hoggit/comments/1ycqydp/f104_looks_like_its_near_release/ — concentrated current excitement, handling jokes/cautions, and a widely upvoted zoom-climb/fuel comment.
 - r/hoggit, “New F-104 teaser is out,” posted 2026-11-28: https://www.reddit.com/r/hoggit/comments/1y78242/new_f104_teaser_is_out_by_ismael_jorda_dcs_world/ — recent teaser discussion and development interest.
-- r/DCSExposed, Eagle Dynamics newsletter discussion, posted 2026-12-04: https://www.reddit.com/r/DCSExposed/comments/1ycr5ut/eagle_dynamics_newsletter_dcs_f104_by_aerges/ — community reaction to official newsletter coverage and closed-beta/near-readiness discussion.
-- Eagle Dynamics F-104 forum: https://forum.dcs.world/forum/1188-dcs-f-104/ — ongoing module questions, including performance-diagram and variant discussions.
+- r/DCSExposed, “F-104 Screenshot 1,” posted 2026-12-03: https://www.reddit.com/r/DCSExposed/comments/1ybzfjc/f104_screenshot_1_posted_by_aerges_engineering_on/ — discussion of Aerges beginning a numbered screenshot sequence and what that might signal.
+- Eagle Dynamics F-104 forum: https://forum.dcs.world/forum/1188-dcs-f-104/ — the module's dedicated discussion area.
 
 ## Data and privacy
 
