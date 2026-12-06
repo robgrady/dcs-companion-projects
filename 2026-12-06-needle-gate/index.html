@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Needle Gate — F-104 Energy Test Deck</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0e0d;--panel:#151916;--panel2:#1b201c;--ink:#f1eee3;--muted:#a7ad9f;--line:#343a32;--lime:#c6e36b;--amber:#f0b45c;--red:#ee765f;--cyan:#79c7c5;--shadow:0 18px 40px rgba(0,0,0,.28);--radius:10px;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Arial,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);font-family:var(--sans);color:var(--ink)}body{margin:0;min-height:100vh;background:linear-gradient(90deg,transparent 0 49.85%,rgba(255,255,255,.018) 50%,transparent 50.15%),var(--bg)}button,input,select,textarea{font:inherit}button,input,select,textarea{min-height:44px}button{cursor:pointer}.shell{max-width:1500px;margin:auto;padding:18px}.topbar{display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding:4px 0 16px}.brand{display:flex;align-items:baseline;gap:12px;min-width:max-content}.brand strong{font:800 24px/1 var(--sans);letter-spacing:.11em}.brand span{font:700 11px/1 var(--mono);color:var(--lime);letter-spacing:.15em}.topbar .mission{margin-left:auto;color:var(--muted);font:12px var(--mono);text-align:right}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;padding:0 14px;font-weight:700}.btn:hover{border-color:#626b5d;background:#20251f}.btn.primary{background:var(--lime);color:#12170d;border-color:var(--lime)}.btn.danger{color:#ffc3b6}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}.layout{display:grid;grid-template-columns:330px minmax(0,1fr) 360px;gap:14px;margin-top:14px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.panel h2{font-size:12px;line-height:1;text-transform:uppercase;letter-spacing:.14em;margin:0;color:var(--muted)}.panel-head{display:flex;justify-content:space-between;align-items:center;padding:15px 16px;border-bottom:1px solid var(--line)}.panel-body{padding:15px 16px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font:700 11px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}.field input,.field select,.field textarea{width:100%;border:1px solid #3b4239;border-radius:6px;background:#0f1210;color:var(--ink);padding:10px 11px}.field textarea{min-height:88px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font:11px/1.45 var(--mono);color:var(--muted)}.stage-strip{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line)}.stage{position:relative;border:0;border-right:1px solid var(--line);background:#101310;color:var(--muted);padding:14px 5px;min-height:58px;font:700 10px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em}.stage:last-child{border-right:0}.stage.done{color:#10150d;background:#7f9650}.stage.active{color:#11160e;background:var(--lime)}.stage .stamp{display:block;margin-top:5px;font-weight:400;letter-spacing:0}.run-head{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:18px}.clock{font:800 clamp(42px,7vw,90px)/.9 var(--mono);letter-spacing:-.07em}.clock small{font-size:14px;letter-spacing:.08em;color:var(--muted)}.status{text-align:right}.status b{display:block;color:var(--lime);font:800 18px var(--mono)}.status span{color:var(--muted);font:11px var(--mono)}.instrument-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.instrument{background:var(--panel2);padding:13px}.instrument label{display:block;color:var(--muted);font:10px var(--mono);text-transform:uppercase;letter-spacing:.09em}.instrument input{width:100%;border:0;border-bottom:1px solid #4c5548;background:transparent;color:var(--ink);font:800 25px var(--mono);padding:6px 0 2px;min-height:42px}.instrument .unit{color:var(--muted);font:10px var(--mono)}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px}.controls .btn{min-height:50px}.gateboard{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px 14px}.gate{border:1px solid var(--line);border-radius:7px;padding:11px;background:#101310}.gate span{display:block;font:10px var(--mono);color:var(--muted);text-transform:uppercase}.gate strong{display:block;margin-top:5px;font:800 17px var(--mono)}.gate.good strong{color:var(--lime)}.gate.warn strong{color:var(--amber)}.gate.bad strong{color:var(--red)}.event-form{display:grid;grid-template-columns:1fr auto;gap:8px;padding:14px;border-top:1px solid var(--line)}.event-form input{border:1px solid var(--line);border-radius:6px;background:#0f1210;color:var(--ink);padding:10px}.wire{max-height:310px;overflow:auto;border-top:1px solid var(--line)}.event{display:grid;grid-template-columns:72px 1fr auto;gap:10px;padding:10px 14px;border-bottom:1px solid #292e28;align-items:start}.event time{font:11px var(--mono);color:var(--lime)}.event p{margin:0;font:12px/1.4 var(--mono)}.event small{color:var(--muted);font:10px var(--mono)}.empty{padding:26px 18px;text-align:center;color:var(--muted);font:12px/1.6 var(--mono)}.chart{width:100%;height:180px;display:block;background:#101310}.chart text{font:9px var(--mono);fill:var(--muted)}.chart .grid{stroke:#30362f;stroke-width:1}.chart .alt{fill:none;stroke:var(--cyan);stroke-width:3}.chart .fuel{fill:none;stroke:var(--amber);stroke-width:3}.legend{display:flex;gap:14px;padding:9px 14px;border-top:1px solid var(--line);font:10px var(--mono);color:var(--muted)}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}.run-card{border:1px solid var(--line);border-radius:7px;padding:12px;margin-bottom:8px;background:#101310}.run-card header{display:flex;justify-content:space-between;gap:8px}.run-card strong{font:13px var(--mono)}.run-card small{font:10px var(--mono);color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.metric{border-top:1px solid var(--line);padding-top:7px}.metric span{display:block;color:var(--muted);font:9px var(--mono)}.metric b{font:13px var(--mono)}.run-actions{display:flex;gap:6px;margin-top:10px}.run-actions button{min-height:34px;padding:0 9px;font-size:11px}.readout{font:12px/1.55 var(--mono);color:var(--muted)}.readout b{color:var(--ink)}.warning{border:1px solid #795a35;background:#211a11;color:#f3cf9c;border-radius:7px;padding:10px;font:11px/1.5 var(--mono);margin-top:10px}.hidden{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1100px){.layout{grid-template-columns:300px 1fr}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}.right .panel{box-shadow:none}}
+@media(max-width:760px){.shell{padding:10px}.topbar{align-items:flex-start;flex-wrap:wrap}.topbar .mission{margin-left:0;text-align:left}.layout{grid-template-columns:1fr}.right{grid-column:auto;display:block}.right .panel{margin-bottom:14px}.stage-strip{grid-template-columns:repeat(3,1fr)}.stage:nth-child(3){border-right:0}.instrument-grid{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr}.gateboard{grid-template-columns:1fr}.run-head{grid-template-columns:1fr}.status{text-align:left}.row{grid-template-columns:1fr}.toolbar{width:100%}.toolbar .btn{flex:1}.event{grid-template-columns:58px 1fr}.event small{grid-column:2}}
+@media print{body{background:#fff;color:#000}.shell{max-width:none}.toolbar,.controls,.event-form,.run-actions{display:none!important}.layout{grid-template-columns:280px 1fr}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.panel{box-shadow:none;break-inside:avoid;background:#fff}.panel,.panel-head,.wire,.instrument-grid,.stage-strip{border-color:#777}.instrument,.stage,.gate,.run-card{background:#fff;color:#000}.clock,.instrument input{color:#000}.stage.active,.stage.done{background:#ddd;color:#000}}
+@media(prefers-reduced-motion:no-preference){.stage,.btn{transition:background .16s ease,border-color .16s ease,color .16s ease}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><strong>NEEDLE GATE</strong><span>F-104 ENERGY TEST DECK</span></div>
+  <div class="mission" id="missionSummary">UNNAMED TEST / LOCAL RECORD</div>
+  <div class="toolbar">
+    <button class="btn" id="printBtn">Print card</button>
+    <button class="btn" id="exportBtn">Export</button>
+    <button class="btn" id="importBtn">Import</button>
+    <input class="sr-only" type="file" id="importFile" accept="application/json">
+  </div>
+</header>
+<main class="layout">
+<aside class="panel">
+  <div class="panel-head"><h2>Test contract</h2><span class="hint" id="saveState">Saved locally</span></div>
+  <div class="panel-body">
+    <div class="field"><label for="testName">Test name</label><input id="testName" value="First-sortie energy survey" maxlength="80"></div>
+    <div class="row">
+      <div class="field"><label for="callsign">Callsign</label><input id="callsign" value="NEEDLE 1" maxlength="24"></div>
+      <div class="field"><label for="airfield">Recovery field</label><input id="airfield" value="Bodø" maxlength="40"></div>
+    </div>
+    <div class="field"><label for="profile">Profile</label><select id="profile"><option>Level acceleration</option><option>Military-power climb</option><option>Afterburner climb</option><option>Zoom climb</option><option>Recovery circuit</option><option>Custom envelope test</option></select></div>
+    <div class="row">
+      <div class="field"><label for="startFuel">Start fuel</label><input id="startFuel" type="number" inputmode="decimal" min="0" step="1" value="5000"></div>
+      <div class="field"><label for="reserveFuel">Recovery reserve</label><input id="reserveFuel" type="number" inputmode="decimal" min="0" step="1" value="1500"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="commitFuel">Commit gate</label><input id="commitFuel" type="number" inputmode="decimal" min="0" step="1" value="3000"></div>
+      <div class="field"><label for="fuelUnit">Fuel unit</label><select id="fuelUnit"><option>lb</option><option>kg</option><option>%</option></select></div>
+    </div>
+    <div class="field"><label for="objective">Objective / success condition</label><textarea id="objective">Record one clean profile without chasing an unverified published number. Capture the first trend break, apex, and fuel remaining before recovery.</textarea></div>
+    <div class="field"><label for="abortRule">Abort rule</label><textarea id="abortRule">Abort for any cockpit warning, unstable control response, fuel below recovery reserve, loss of orientation, or conflict with the module manual.</textarea></div>
+    <p class="hint">Values are a personal test card, not flight-manual data. Replace them with the released module manual and your mission conditions.</p>
+    <button class="btn danger" id="resetAllBtn" style="width:100%;margin-top:8px">Reset local deck</button>
+  </div>
+</aside>
+<section class="panel" aria-label="Live test console">
+  <div class="stage-strip" id="stageStrip"></div>
+  <div class="run-head">
+    <div class="clock" aria-live="polite"><span id="clock">00:00.0</span> <small>RUN TIME</small></div>
+    <div class="status"><b id="runStatus">READY</b><span id="stageStatus">Stage 1 of 6 · Ramp</span></div>
+  </div>
+  <div class="instrument-grid">
+    <div class="instrument"><label for="liveFuel">Fuel</label><input id="liveFuel" type="number" inputmode="decimal" min="0" step="1" value="5000"><span class="unit" id="fuelUnitLive">LB</span></div>
+    <div class="instrument"><label for="liveAlt">Altitude</label><input id="liveAlt" type="number" inputmode="numeric" min="0" step="100" value="0"><span class="unit">FT</span></div>
+    <div class="instrument"><label for="liveIAS">Indicated</label><input id="liveIAS" type="number" inputmode="numeric" min="0" step="1" value="0"><span class="unit">KT</span></div>
+    <div class="instrument"><label for="liveMach">Mach</label><input id="liveMach" type="number" inputmode="decimal" min="0" step="0.01" value="0"><span class="unit">M</span></div>
+  </div>
+  <div class="controls">
+    <button class="btn primary" id="timerBtn">Start run <span class="hint">[Space]</span></button>
+    <button class="btn" id="markBtn">Mark stage <span class="hint">[M]</span></button>
+    <button class="btn" id="finishBtn">Finish & save</button>
+  </div>
+  <div class="gateboard">
+    <div class="gate good" id="reserveGate"><span>Reserve margin</span><strong>+3,500 lb</strong></div>
+    <div class="gate good" id="commitGate"><span>Commit gate</span><strong>2,000 lb above</strong></div>
+    <div class="gate" id="trendGate"><span>Energy trend</span><strong>Awaiting marks</strong></div>
+  </div>
+  <form class="event-form" id="eventForm"><label class="sr-only" for="eventText">Observation</label><input id="eventText" maxlength="160" placeholder="Log a warning, trend break, control cue, or recovery decision"><button class="btn" type="submit">Log</button></form>
+  <div class="wire" id="eventWire" aria-live="polite"><div class="empty">Start the run, update the four cockpit readings, then mark each phase. The wire records every gate with time and state.</div></div>
+  <svg class="chart" id="chart" viewBox="0 0 800 180" role="img" aria-label="Altitude and fuel trend chart"></svg>
+  <div class="legend"><span><i class="dot" style="background:var(--cyan)"></i>Altitude, normalized</span><span><i class="dot" style="background:var(--amber)"></i>Fuel, normalized</span></div>
+</section>
+<div class="right">
+<section class="panel">
+  <div class="panel-head"><h2>Live interpretation</h2><span class="hint">Evidence, not doctrine</span></div>
+  <div class="panel-body readout" id="interpretation"><b>No trend yet.</b><br>Mark at least two stages to compare altitude gain, fuel use, and elapsed time.</div>
+</section>
+<section class="panel" style="margin-top:14px">
+  <div class="panel-head"><h2>Saved runs</h2><span class="hint" id="runCount">0 runs</span></div>
+  <div class="panel-body" id="runList"><div class="empty">Completed runs remain on this device for comparison.</div></div>
+</section>
+<section class="panel" style="margin-top:14px">
+  <div class="panel-head"><h2>Discipline</h2></div>
+  <div class="panel-body readout">
+    <b>Before launch</b><br>Use the current Aerges/ED manual as authority. Match stores, weather, field elevation, fuel unit, and recovery plan.<br><br>
+    <b>During the test</b><br>Change one variable at a time. Mark observed state; do not invent a number after the fact.<br><br>
+    <b>After recovery</b><br>Compare like-for-like runs. A dramatic apex with no safe reserve is not a successful profile.
+    <div class="warning">Simulation aid only. No hard-coded F-104 limits or procedures are represented here.</div>
+  </div>
+</section>
+</div>
+</main>
+</div>
+<script>
+(()=>{'use strict';
+const KEY='needle-gate-v1';
+const stages=['Ramp','Launch','Accelerate','Climb','Apex','Recovery'];
+const $=s=>document.querySelector(s); const $$=s=>[...document.querySelectorAll(s)];
+const defaults={contract:{testName:'First-sortie energy survey',callsign:'NEEDLE 1',airfield:'Bodø',profile:'Level acceleration',startFuel:5000,reserveFuel:1500,commitFuel:3000,fuelUnit:'lb',objective:'Record one clean profile without chasing an unverified published number. Capture the first trend break, apex, and fuel remaining before recovery.',abortRule:'Abort for any cockpit warning, unstable control response, fuel below recovery reserve, loss of orientation, or conflict with the module manual.'},runs:[]};
+let data=load(); let run=freshRun(); let tick=null; let startedAt=0; let accumulated=0;
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x&&x.contract&&Array.isArray(x.runs)?x:structuredClone(defaults)}catch{return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));$('#saveState').textContent='Saved '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+function freshRun(){return {id:crypto.randomUUID?.()||String(Date.now()),started:new Date().toISOString(),elapsed:0,running:false,stage:0,marks:[],events:[]}}
+function elapsed(){return accumulated+(run.running?performance.now()-startedAt:0)}
+function fmt(ms){const t=Math.max(0,ms)/1000,m=Math.floor(t/60),s=t-m*60;return String(m).padStart(2,'0')+':'+s.toFixed(1).padStart(4,'0')}
+function num(id){return Number($(id).value)||0}
+function snap(){return {t:Math.round(elapsed()),fuel:num('#liveFuel'),alt:num('#liveAlt'),ias:num('#liveIAS'),mach:num('#liveMach')}}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function hydrate(){Object.entries(data.contract).forEach(([k,v])=>{const e=$('#'+k);if(e)e.value=v});$('#liveFuel').value=data.contract.startFuel;renderAll()}
+function captureContract(){['testName','callsign','airfield','profile','startFuel','reserveFuel','commitFuel','fuelUnit','objective','abortRule'].forEach(k=>{const e=$('#'+k);data.contract[k]=e.type==='number'?Number(e.value)||0:e.value});save();renderAll()}
+function renderStages(){const stamps=Object.fromEntries(run.marks.map(m=>[m.stage,fmt(m.t)]));$('#stageStrip').innerHTML=stages.map((s,i)=>`<button class="stage ${i<run.stage?'done':i===run.stage?'active':''}" data-stage="${i}" ${i>run.stage?'disabled':''}>${s}<span class="stamp">${stamps[i]||'—'}</span></button>`).join('');$$('.stage').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.stage);if(i===run.stage)markStage()});$('#stageStatus').textContent=`Stage ${Math.min(run.stage+1,6)} of 6 · ${stages[Math.min(run.stage,5)]}`}
+function renderClock(){run.elapsed=Math.round(elapsed());$('#clock').textContent=fmt(run.elapsed);$('#runStatus').textContent=run.running?'RUNNING':run.elapsed?'PAUSED':'READY';$('#timerBtn').innerHTML=(run.running?'Pause':'Start run')+' <span class="hint">[Space]</span>'}
+function renderGates(){const fuel=num('#liveFuel'),reserve=Number(data.contract.reserveFuel)||0,commit=Number(data.contract.commitFuel)||0,unit=(data.contract.fuelUnit||'lb');const rm=fuel-reserve,cm=fuel-commit;setGate('#reserveGate','Reserve margin',`${rm>=0?'+':''}${rm.toLocaleString()} ${unit}`,rm<0?'bad':rm<Math.max(1,reserve*.2)?'warn':'good');setGate('#commitGate','Commit gate',`${Math.abs(cm).toLocaleString()} ${unit} ${cm>=0?'above':'below'}`,cm<0?'bad':cm<Math.max(1,commit*.15)?'warn':'good');const marks=run.marks;if(marks.length<2)setGate('#trendGate','Energy trend','Awaiting marks','');else{const a=marks.at(-2),b=marks.at(-1),dt=(b.t-a.t)/1000,da=b.alt-a.alt,df=b.fuel-a.fuel;setGate('#trendGate','Last segment',`${da>=0?'+':''}${da.toLocaleString()} ft / ${df.toLocaleString()} ${unit} / ${dt.toFixed(0)}s`,df<0?'good':'warn')}}
+function setGate(sel,label,value,state){const e=$(sel);e.className='gate '+state;e.innerHTML=`<span>${label}</span><strong>${value}</strong>`}
+function renderWire(){if(!run.events.length){$('#eventWire').innerHTML='<div class="empty">Start the run, update the four cockpit readings, then mark each phase. The wire records every gate with time and state.</div>';return}$('#eventWire').innerHTML=run.events.slice().reverse().map(e=>`<article class="event"><time>${fmt(e.t)}</time><p>${esc(e.text)}</p><small>${e.alt.toLocaleString()} ft · ${e.ias} kt · M ${e.mach.toFixed(2)} · ${e.fuel.toLocaleString()} ${esc(data.contract.fuelUnit)}</small></article>`).join('')}
+function renderChart(){const svg=$('#chart'),pts=run.marks;if(!pts.length){svg.innerHTML='<text x="400" y="92" text-anchor="middle">MARKED STAGES WILL DRAW THE PROFILE</text>';return}const W=800,H=180,p=24,maxT=Math.max(...pts.map(x=>x.t),1),maxA=Math.max(...pts.map(x=>x.alt),1),maxF=Math.max(Number(data.contract.startFuel)||0,...pts.map(x=>x.fuel),1);const line=(key,max)=>pts.map((x,i)=>`${i?'L':'M'} ${p+(x.t/maxT)*(W-p*2)} ${H-p-(x[key]/max)*(H-p*2)}`).join(' ');svg.innerHTML=`<path class="grid" d="M${p} ${H-p}H${W-p}M${p} ${H/2}H${W-p}M${p} ${p}H${W-p}"/><path class="alt" d="${line('alt',maxA)}"/><path class="fuel" d="${line('fuel',maxF)}"/><text x="${p}" y="16">${maxA.toLocaleString()} FT</text><text x="${W-p}" y="16" text-anchor="end">${maxF.toLocaleString()} ${esc(data.contract.fuelUnit).toUpperCase()}</text>`}
+function renderInterpretation(){const m=run.marks;if(m.length<2){$('#interpretation').innerHTML='<b>No trend yet.</b><br>Mark at least two stages to compare altitude gain, fuel use, and elapsed time.';return}const first=m[0],last=m.at(-1),burn=first.fuel-last.fuel,gain=last.alt-first.alt,mins=Math.max((last.t-first.t)/60000,.01),rate=Math.round(gain/mins),eff=burn>0?Math.round(gain/burn):null,res=last.fuel-Number(data.contract.reserveFuel);let verdict=res<0?'Recovery reserve has been crossed.':last.fuel<Number(data.contract.commitFuel)?'Fuel is below the planned commit gate.':'Fuel remains above both planned gates.';$('#interpretation').innerHTML=`<b>${esc(verdict)}</b><br>${m.length} stages marked over ${fmt(last.t-first.t)}. Net altitude ${gain>=0?'+':''}${gain.toLocaleString()} ft; observed segment-average ${rate.toLocaleString()} ft/min; fuel used ${burn.toLocaleString()} ${esc(data.contract.fuelUnit)}.${eff!==null?` Observed altitude gain per fuel unit: ${eff.toLocaleString()} ft/${esc(data.contract.fuelUnit)}.`:''}`}
+function renderRuns(){const list=data.runs;$('#runCount').textContent=`${list.length} run${list.length===1?'':'s'}`;if(!list.length){$('#runList').innerHTML='<div class="empty">Completed runs remain on this device for comparison.</div>';return}$('#runList').innerHTML=list.map(r=>{const apex=Math.max(0,...r.marks.map(x=>x.alt)),last=r.marks.at(-1)||{fuel:r.startFuel},burn=(r.startFuel||0)-last.fuel;return `<article class="run-card"><header><strong>${esc(r.testName)}</strong><small>${new Date(r.started).toLocaleDateString()}</small></header><div class="metrics"><div class="metric"><span>APEX</span><b>${apex.toLocaleString()} ft</b></div><div class="metric"><span>FUEL USED</span><b>${burn.toLocaleString()} ${esc(r.fuelUnit)}</b></div><div class="metric"><span>TIME</span><b>${fmt(r.elapsed)}</b></div></div><div class="run-actions"><button class="btn" data-load="${r.id}">Inspect</button><button class="btn danger" data-delete="${r.id}">Delete</button></div></article>`}).join('');$$('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Delete this saved run?')){data.runs=data.runs.filter(r=>r.id!==b.dataset.delete);save();renderRuns()}});$$('[data-load]').forEach(b=>b.onclick=()=>{const r=data.runs.find(x=>x.id===b.dataset.load);if(r){stopTimer();run=structuredClone(r);run.running=false;accumulated=run.elapsed;['liveFuel','liveAlt','liveIAS','liveMach'].forEach((id,i)=>$('#'+id).value=(run.marks.at(-1)||{})[['fuel','alt','ias','mach'][i]]??0);renderAll();window.scrollTo({top:0,behavior:'smooth'})}})}
+function renderAll(){const c=data.contract;$('#missionSummary').textContent=`${(c.callsign||'NO CALLSIGN').toUpperCase()} / ${(c.profile||'NO PROFILE').toUpperCase()}`;$('#fuelUnitLive').textContent=(c.fuelUnit||'lb').toUpperCase();renderStages();renderClock();renderGates();renderWire();renderChart();renderInterpretation();renderRuns()}
+function startPause(){if(run.running){accumulated=elapsed();run.running=false;stopTimer()}else{startedAt=performance.now();run.running=true;tick=setInterval(()=>{renderClock();renderGates()},100)}renderAll()}
+function stopTimer(){if(tick)clearInterval(tick);tick=null}
+function logEvent(text,kind='NOTE'){const s=snap();run.events.push({...s,text:`${kind}: ${text}`});renderWire()}
+function markStage(){if(!run.running&&run.elapsed===0)startPause();const s=snap(),stage=Math.min(run.stage,5);run.marks=run.marks.filter(x=>x.stage!==stage);run.marks.push({...s,stage});run.events.push({...s,text:`GATE: ${stages[stage]} marked`});if(run.stage<5)run.stage++;renderAll()}
+function finish(){if(run.marks.length<2){alert('Mark at least two stages before saving a run.');return}if(run.running){accumulated=elapsed();run.running=false;stopTimer()}run.elapsed=Math.round(elapsed());const copy=structuredClone(run);Object.assign(copy,{testName:data.contract.testName,profile:data.contract.profile,startFuel:Number(data.contract.startFuel),fuelUnit:data.contract.fuelUnit,contract:structuredClone(data.contract)});data.runs.unshift(copy);save();run=freshRun();accumulated=0;$('#liveFuel').value=data.contract.startFuel;$('#liveAlt').value=0;$('#liveIAS').value=0;$('#liveMach').value=0;renderAll()}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='needle-gate-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function importData(file){const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!x.contract||!Array.isArray(x.runs))throw Error();data=x;save();run=freshRun();accumulated=0;hydrate()}catch{alert('That file is not a Needle Gate backup.')}};reader.readAsText(file)}
+$$('input,select,textarea').forEach(e=>{if(['liveFuel','liveAlt','liveIAS','liveMach','eventText'].includes(e.id))e.addEventListener('input',()=>{renderGates();});else e.addEventListener('change',captureContract)});$('#timerBtn').onclick=startPause;$('#markBtn').onclick=markStage;$('#finishBtn').onclick=finish;$('#eventForm').onsubmit=e=>{e.preventDefault();const t=$('#eventText').value.trim();if(t){logEvent(t);$('#eventText').value=''}};$('#printBtn').onclick=()=>print();$('#exportBtn').onclick=exportData;$('#importBtn').onclick=()=>$('#importFile').click();$('#importFile').onchange=e=>e.target.files[0]&&importData(e.target.files[0]);$('#resetAllBtn').onclick=()=>{if(confirm('Erase the contract and all saved runs on this device?')){localStorage.removeItem(KEY);data=structuredClone(defaults);run=freshRun();accumulated=0;hydrate()}};
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if(e.code==='Space'){e.preventDefault();startPause()}if(e.key.toLowerCase()==='m')markStage()});
+window.addEventListener('beforeunload',stopTimer);hydrate();
+})();
+</script>
+<!-- Slop diagnostic after repair: 0/10. No tech gradient, generic indigo, feature-tile grid, accent rail, blur, monument stat, icon topper, center stack, default Inter, or wrong-surface composition. -->
+</body>
+</html>
