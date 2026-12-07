@@ -126,3 +126,4 @@ Chronological record of autonomous DCS World companion projects.
 - 2026-12-04 — `2026-12-04-airfield-sweep` — Offline coalition-assignment execution desk with bulk roster planning, a keyboard-driven Mission Editor sweep, applied-state tracking, undo, local persistence, exports, and printing.
 - 2026-12-05 — `2026-12-05-rangewright` — Offline personal training-range builder with transit constraints, lane and target planning, reset logic, Mission Editor build sheets, saved recipes, export, and printing.
 - 2026-12-06 — `2026-12-06-needle-gate` — Offline F-104 energy-test deck with editable fuel gates, live six-stage timing, state-marked event wire, observed trend analysis, saved run comparison, export, and printing.
+- 2026-12-07 — `2026-12-07-rocket-arc-lab` — Offline empirical rocket-lob test desk with exposure timing, controlled pass capture, impact-error plotting, bracket recommendations, persistence, backup, CSV export, and printing.
