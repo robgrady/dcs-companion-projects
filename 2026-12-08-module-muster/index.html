@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Module Muster — DCS Install Readiness Desk</title>
+<style>
+:root{--bg:#111513;--panel:#181d1a;--panel2:#202620;--ink:#f0eadc;--muted:#a9ad9f;--line:#3a4139;--accent:#e4a63a;--accent2:#78a99a;--bad:#d86b58;--good:#83b66c;--focus:#f5c96f;--radius:8px;--shadow:0 16px 44px rgba(0,0,0,.28);font-family:"Avenir Next","Segoe UI Variable","Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink)}body{min-height:100vh;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px);background-size:100% 28px}
+button,input,select,textarea{font:inherit}button,input,select,textarea{color:var(--ink)}button{min-height:44px;border:1px solid var(--line);border-radius:6px;background:#242a25;padding:.65rem .85rem;cursor:pointer}button:hover{border-color:#70786d;background:#2b322c}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.primary{background:var(--accent);border-color:var(--accent);color:#18130a;font-weight:800}.primary:hover{background:#f0b646;border-color:#f0b646}.danger{color:#ffc0b6;border-color:#79483f}.ghost{background:transparent}.small{min-height:36px;padding:.4rem .65rem;font-size:.84rem}
+.topbar{min-height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:18px;background:#141916;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:14px;min-width:0}.roundel{width:42px;height:42px;border:2px solid var(--accent);border-radius:50%;display:grid;place-items:center;font:800 12px/1 "SFMono-Regular",Consolas,monospace;letter-spacing:.08em;color:var(--accent)}h1{font:700 clamp(1.05rem,2vw,1.35rem)/1.1 Georgia,serif;margin:0;letter-spacing:.02em}.subtitle{font-size:.76rem;color:var(--muted);margin-top:4px;letter-spacing:.08em;text-transform:uppercase}.top-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.shell{display:grid;grid-template-columns:minmax(260px,340px) minmax(420px,1fr) minmax(270px,340px);min-height:calc(100vh - 73px)}.pane{min-width:0;border-right:1px solid var(--line);padding:16px}.pane:last-child{border-right:0}.pane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.eyebrow{font:700 .72rem/1 "SFMono-Regular",Consolas,monospace;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}.pane h2{font:700 1rem/1.2 Georgia,serif;margin:5px 0 0}.filters{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px}.filters input,.filters select,.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:#101411;padding:.72rem}.filters select{width:118px}.roster{display:grid;gap:8px}.module-row{width:100%;text-align:left;background:transparent;padding:12px;border:1px solid transparent;border-bottom-color:#2e352f;border-radius:4px;display:grid;grid-template-columns:1fr auto;gap:8px;min-height:64px}.module-row:hover{background:#1b211c}.module-row[aria-current="true"]{background:#242b24;border-color:#5b6458;box-shadow:inset 3px 0 var(--accent)}.module-name{font-weight:750}.module-meta{font-size:.77rem;color:var(--muted);margin-top:5px}.status-dot{width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--muted)}.status-dot.ready{background:var(--good)}.status-dot.blocked{background:var(--bad)}.status-dot.progress{background:var(--accent)}
+.empty{border:1px dashed #555e53;padding:22px 16px;color:var(--muted);text-align:center;border-radius:var(--radius);line-height:1.55}.empty strong{color:var(--ink);display:block;margin-bottom:4px}.workspace-empty{height:100%;display:grid;place-items:center}.workspace-empty .empty{max-width:420px}.detail{display:none}.detail.active{display:block}.detail-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding-bottom:15px;border-bottom:1px solid var(--line)}.detail-head h2{font-size:1.55rem;margin:5px 0}.detail-meta{display:flex;flex-wrap:wrap;gap:8px}.tag{border:1px solid #525a50;border-radius:999px;padding:4px 8px;font-size:.72rem;color:#c7cabc}.tag.accent{color:#ffd68b;border-color:#8a692e}.detail-actions{display:flex;gap:8px}
+.pipeline{margin:22px 0}.pipeline h3,.diagnosis h3,.notes h3,.summary h3{font:700 .78rem/1 "SFMono-Regular",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stage{padding:13px 9px;text-align:left;min-height:92px;position:relative;background:#181d1a}.stage::after{content:"";position:absolute;right:-9px;top:31px;width:9px;border-top:1px solid var(--line)}.stage:last-child::after{display:none}.stage-index{display:block;font:700 .68rem/1 "SFMono-Regular",Consolas,monospace;color:var(--muted);margin-bottom:11px}.stage strong{display:block;font-size:.84rem}.stage span:last-child{display:block;font-size:.72rem;color:var(--muted);margin-top:6px}.stage.on{border-color:var(--good);background:#1d291d}.stage.on .stage-index{color:var(--good)}.stage.problem{border-color:var(--bad)}
+.diagnosis{border-top:1px solid var(--line);padding-top:18px}.callout{padding:14px;border:1px solid #705d37;background:#251f14;border-radius:var(--radius);line-height:1.48}.callout.good{border-color:#496b43;background:#172116}.callout.bad{border-color:#79483f;background:#251816}.callout strong{display:block;margin-bottom:5px}.steps{margin:10px 0 0;padding-left:20px;color:#ddd8ca}.steps li{margin:7px 0}.notes{margin-top:20px}.notes textarea{width:100%;min-height:108px;resize:vertical;border:1px solid var(--line);border-radius:6px;background:#101411;padding:12px;line-height:1.5}.note-save{font-size:.74rem;color:var(--muted);margin-top:6px}
+.summary{display:grid;gap:14px}.metric{display:grid;grid-template-columns:1fr auto;gap:10px;border-bottom:1px solid #2d332e;padding-bottom:10px}.metric-label{color:var(--muted);font-size:.83rem}.metric-value{font:750 .95rem/1 "SFMono-Regular",Consolas,monospace}.capacity{padding:12px;background:#121713;border:1px solid var(--line);border-radius:var(--radius)}.capacity-row{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:8px}.bar{height:8px;background:#303630;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}.brief{white-space:pre-wrap;font:12px/1.55 "SFMono-Regular",Consolas,monospace;color:#c9cbbb;background:#101411;border:1px solid var(--line);border-radius:6px;padding:12px;max-height:280px;overflow:auto}.utility{display:grid;grid-template-columns:1fr 1fr;gap:8px}.legend{font-size:.78rem;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);padding-top:12px}.legend b{color:var(--ink)}
+.dialog{border:1px solid #636b60;border-radius:10px;background:#1a201b;color:var(--ink);box-shadow:var(--shadow);width:min(620px,calc(100% - 24px));padding:0}.dialog::backdrop{background:rgba(0,0,0,.72)}.dialog form{padding:18px}.dialog-head{display:flex;align-items:start;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}.dialog h2{margin:0;font:700 1.3rem Georgia,serif}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:.8rem;color:#c8cabc}.field textarea{min-height:80px;resize:vertical}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.checkline{display:flex;align-items:center;gap:10px;min-height:44px}.checkline input{width:20px;height:20px;accent-color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 20px;background:#efe7d5;color:#181b18;border-radius:6px;padding:10px 14px;font-weight:750;opacity:0;pointer-events:none;transition:.2s;z-index:30}.toast.show{opacity:1;translate:-50% 0}
+@media(max-width:1050px){.shell{grid-template-columns:300px 1fr}.summary-pane{grid-column:1/-1;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:16px}.summary-pane .pane-head{grid-column:1/-1}}
+@media(max-width:720px){.topbar{position:static;align-items:flex-start}.top-actions .label{display:none}.shell{display:block}.pane{border-right:0;border-bottom:1px solid var(--line)}.roster{max-height:280px;overflow:auto}.stages{grid-template-columns:1fr 1fr}.stage::after{display:none}.summary-pane{display:block}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.detail-head{display:block}.detail-actions{margin-top:12px}.top-actions button{padding:.55rem}.filters{grid-template-columns:1fr 110px}}
+@media print{body{background:white;color:#111}.topbar,.left-pane,.detail-actions,.utility,.note-save{display:none!important}.shell{display:block}.pane{border:0}.summary-pane{page-break-before:always}.stage,.callout,.capacity,.brief,.notes textarea{background:white;color:#111;border-color:#777}.tag,.metric-label,.pipeline h3,.diagnosis h3,.notes h3,.summary h3{color:#333}.detail{display:block}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="roundel" aria-hidden="true">MM</div><div><h1>Module Muster</h1><div class="subtitle">DCS install readiness desk · offline</div></div></div>
+  <div class="top-actions">
+    <button id="addBtn" class="primary"><span aria-hidden="true">＋</span> <span class="label">Add item</span></button>
+    <button id="exportBtn"><span class="label">Export</span> JSON</button>
+    <button id="importBtn"><span class="label">Import</span> JSON</button>
+    <button id="printBtn">Print</button>
+  </div>
+</header>
+<main class="shell">
+  <section class="pane left-pane" aria-labelledby="rosterTitle">
+    <div class="pane-head"><div><div class="eyebrow">Inventory</div><h2 id="rosterTitle">Content roster</h2></div><span id="countTag" class="tag">0 items</span></div>
+    <div class="filters"><input id="search" type="search" placeholder="Search modules…" aria-label="Search modules"><select id="filter" aria-label="Filter status"><option value="all">All status</option><option value="ready">Ready</option><option value="progress">In progress</option><option value="blocked">Blocked</option></select></div>
+    <div id="roster" class="roster"></div>
+  </section>
+  <section class="pane workspace" aria-live="polite">
+    <div id="workspaceEmpty" class="workspace-empty"><div class="empty"><strong>No content tracked yet.</strong>Add an aircraft, terrain, campaign, or asset pack. Module Muster will expose the exact gate where ownership, download, enablement, and in-game visibility diverge.</div></div>
+    <article id="detail" class="detail">
+      <header class="detail-head"><div><div class="eyebrow" id="detailType">Aircraft</div><h2 id="detailName"></h2><div class="detail-meta"><span class="tag accent" id="detailChannel"></span><span class="tag" id="detailSize"></span><span class="tag" id="detailPriority"></span></div></div><div class="detail-actions"><button id="editBtn" class="small">Edit</button><button id="deleteBtn" class="small danger">Delete</button></div></header>
+      <section class="pipeline" aria-labelledby="pipelineTitle"><h3 id="pipelineTitle">Readiness pipeline — select each gate to change it</h3><div class="stages">
+        <button class="stage" data-stage="owned"><span class="stage-index">01</span><strong>Entitled</strong><span>Store/account ownership confirmed</span></button>
+        <button class="stage" data-stage="downloaded"><span class="stage-index">02</span><strong>Downloaded</strong><span>Content files present locally</span></button>
+        <button class="stage" data-stage="enabled"><span class="stage-index">03</span><strong>Enabled</strong><span>DLC or launcher toggle active</span></button>
+        <button class="stage" data-stage="visible"><span class="stage-index">04</span><strong>Visible in DCS</strong><span>Selectable after launch</span></button>
+      </div></section>
+      <section class="diagnosis" aria-labelledby="diagnosisTitle"><h3 id="diagnosisTitle">Next controlled action</h3><div id="diagnosis" class="callout"></div></section>
+      <section class="notes"><h3>Evidence notes</h3><textarea id="notes" aria-label="Evidence notes" placeholder="Record exact launcher text, Steam download state, error wording, or the last verified step."></textarea><div id="noteSave" class="note-save">Saved locally as you type.</div></section>
+    </article>
+  </section>
+  <aside class="pane summary-pane" aria-labelledby="summaryTitle">
+    <div class="pane-head"><div><div class="eyebrow">Board state</div><h2 id="summaryTitle">Muster summary</h2></div></div>
+    <div class="summary">
+      <div class="metric"><span class="metric-label">Ready in DCS</span><span class="metric-value" id="readyMetric">0 / 0</span></div>
+      <div class="metric"><span class="metric-label">Blocked transitions</span><span class="metric-value" id="blockedMetric">0</span></div>
+      <div class="metric"><span class="metric-label">Planned download</span><span class="metric-value" id="sizeMetric">0 GB</span></div>
+      <div class="capacity"><div class="capacity-row"><span>Free disk entered</span><b id="freeLabel">Not set</b></div><div class="bar" aria-hidden="true"><i id="capacityBar"></i></div><div style="display:flex;gap:8px;margin-top:10px"><input id="freeDisk" type="number" min="0" step="1" placeholder="Free GB" aria-label="Free disk space in gigabytes" style="width:100%;border:1px solid var(--line);background:#0f1310;border-radius:5px;padding:8px"><button id="setDisk" class="small">Set</button></div></div>
+      <div><h3>Support handoff</h3><div id="brief" class="brief">No items yet.</div></div>
+      <div class="utility"><button id="copyBtn">Copy handoff</button><button id="resetBtn" class="danger">Clear all</button></div>
+      <div class="legend"><b>Method:</b> prove one transition at a time. “Downloaded” does not mean “enabled”; “enabled” does not prove DCS can see it. The app never scans your PC or changes DCS files.</div>
+    </div>
+  </aside>
+</main>
+<dialog id="itemDialog" class="dialog">
+<form id="itemForm" method="dialog">
+  <div class="dialog-head"><div><div class="eyebrow">Roster item</div><h2 id="dialogTitle">Add content</h2></div><button type="button" id="closeDialog" class="small ghost" aria-label="Close">✕</button></div>
+  <div class="form-grid">
+    <div class="field full"><label for="name">Exact content name</label><input id="name" name="name" required maxlength="80" autocomplete="off"></div>
+    <div class="field"><label for="type">Content type</label><select id="type" name="type"><option>Aircraft</option><option>Terrain</option><option>Campaign</option><option>Asset pack</option><option>Utility</option></select></div>
+    <div class="field"><label for="channel">Install channel</label><select id="channel" name="channel"><option>Standalone</option><option>Steam</option></select></div>
+    <div class="field"><label for="size">Estimated download (GB)</label><input id="size" name="size" type="number" min="0" max="2000" step="0.1" value="0"></div>
+    <div class="field"><label for="priority">Priority</label><select id="priority" name="priority"><option>Next</option><option>Later</option><option>Hold</option></select></div>
+    <div class="field full"><label for="formNotes">Initial evidence note</label><textarea id="formNotes" name="formNotes" maxlength="1200"></textarea></div>
+  </div>
+  <div class="dialog-actions"><button type="button" id="cancelDialog">Cancel</button><button type="submit" class="primary">Save item</button></div>
+</form>
+</dialog>
+<input id="fileInput" type="file" accept="application/json,.json" hidden>
+<div id="toast" class="toast" role="status"></div>
+<script>
+(()=>{
+const KEY='dcs-module-muster-v1';
+const blank={items:[],selected:null,freeDisk:null};
+let state=load(); let editingId=null; let noteTimer;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x&&Array.isArray(x.items)?{...blank,...x}:structuredClone(blank)}catch{return structuredClone(blank)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function id(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function status(x){if(x.visible&&x.enabled&&x.downloaded&&x.owned)return'ready';if((x.downloaded&&!x.owned)||(x.enabled&&!x.downloaded)||(x.visible&&!x.enabled))return'blocked';if(x.owned||x.downloaded||x.enabled||x.visible)return'progress';return'blocked'}
+function selected(){return state.items.find(x=>x.id===state.selected)}
+function esc(s=''){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function diagnose(x){
+ if(x.downloaded&&!x.owned)return{tone:'bad',title:'State contradiction: files without proven entitlement.',steps:['Confirm the purchase is on the account used by this installation.','For Standalone using eligible Steam purchases, review the official account binding and “Get Licenses” flow.','Do not reinstall until entitlement is proven.']};
+ if(x.enabled&&!x.downloaded)return{tone:'bad',title:'State contradiction: enabled without local files.',steps:['Re-check the download in the owning platform.','On Steam, manage the item in DCS World → Properties → DLC and watch Steam Downloads.','On Standalone, use the DCS Launcher Files area and confirm the content is listed as installed.']};
+ if(x.visible&&!x.enabled)return{tone:'bad',title:'State contradiction: visible while marked disabled.',steps:['Verify whether the item is actually active or only advertised in the DCS interface.','Correct the enabled gate before using this record as support evidence.']};
+ if(!x.owned)return{tone:'bad',title:'Prove entitlement first.',steps:[x.channel==='Steam'?'Open Steam account purchase history or the DCS World DLC list and confirm this exact item.':'Open the DCS account profile or order history and confirm this exact item is bound to the login you use.','Capture the exact item name and account/channel; then mark Entitled.']};
+ if(!x.downloaded)return{tone:'',title:'Start and observe the platform download.',steps:[x.channel==='Steam'?'In Steam: DCS World → Properties → DLC; enable the item, then use Steam Downloads for progress.':'In the DCS Launcher: Files → Available Game Files; install the item and let the updater complete.','Keep at least the estimated download plus working headroom free. Mark Downloaded only after the platform completes.']};
+ if(!x.enabled)return{tone:'',title:'Files are present; prove the activation toggle.',steps:[x.channel==='Steam'?'Confirm the item remains checked under DCS World → Properties → DLC.':'In the DCS Launcher Files view, confirm the installed item is enabled, not merely retained on disk.','Restart DCS after changing activation state, then mark Enabled.']};
+ if(!x.visible)return{tone:'bad',title:'Enabled but not visible: collect evidence before repair.',steps:['Restart DCS and confirm the correct account and install channel are in use.','Record the exact missing module/terrain and any authorization notification.','If still absent, use the platform’s official verify/repair path; back up or remove user modifications before cleanup.']};
+ return{tone:'good',title:'Ready: all four gates are proven.',steps:['Launch one low-cost Instant Action or menu check for this exact content.','Keep the note current if a future patch changes the state.']};
+}
+function render(){
+ const q=$('#search').value.trim().toLowerCase(), f=$('#filter').value;
+ const visible=state.items.filter(x=>(!q||x.name.toLowerCase().includes(q)||x.type.toLowerCase().includes(q))&&(f==='all'||status(x)===f));
+ $('#countTag').textContent=`${state.items.length} item${state.items.length===1?'':'s'}`;
+ $('#roster').innerHTML=visible.length?visible.map(x=>`<button class="module-row" data-id="${x.id}" aria-current="${x.id===state.selected}"><span><span class="module-name">${esc(x.name)}</span><span class="module-meta">${esc(x.type)} · ${esc(x.channel)} · ${Number(x.size)||0} GB</span></span><i class="status-dot ${status(x)}" aria-label="${status(x)}"></i></button>`).join(''):`<div class="empty"><strong>${state.items.length?'No matching items.':'Roster is empty.'}</strong>${state.items.length?'Change the search or status filter.':'Use “Add item” to establish the first install chain.'}</div>`;
+ $$('.module-row').forEach(b=>b.onclick=()=>{state.selected=b.dataset.id;save();render()});
+ const x=selected(); $('#workspaceEmpty').hidden=!!x; $('#detail').classList.toggle('active',!!x);
+ if(x){
+  $('#detailType').textContent=x.type; $('#detailName').textContent=x.name; $('#detailChannel').textContent=x.channel; $('#detailSize').textContent=`${Number(x.size)||0} GB estimate`; $('#detailPriority').textContent=x.priority;
+  $$('.stage').forEach(b=>{const on=!!x[b.dataset.stage];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.classList.toggle('problem',(b.dataset.stage==='owned'&&x.downloaded&&!x.owned)||(b.dataset.stage==='downloaded'&&x.enabled&&!x.downloaded)||(b.dataset.stage==='enabled'&&x.visible&&!x.enabled))});
+  const d=diagnose(x); $('#diagnosis').className=`callout ${d.tone}`; $('#diagnosis').innerHTML=`<strong>${esc(d.title)}</strong><ol class="steps">${d.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`; $('#notes').value=x.notes||'';
+ }
+ const ready=state.items.filter(x=>status(x)==='ready').length, blocked=state.items.filter(x=>status(x)==='blocked').length, pending=state.items.filter(x=>!x.downloaded).reduce((a,x)=>a+(Number(x.size)||0),0);
+ $('#readyMetric').textContent=`${ready} / ${state.items.length}`; $('#blockedMetric').textContent=blocked; $('#sizeMetric').textContent=`${round(pending)} GB`;
+ const free=Number(state.freeDisk); $('#freeDisk').value=state.freeDisk??''; $('#freeLabel').textContent=state.freeDisk==null?'Not set':`${round(free)} GB`; const pct=state.freeDisk==null?0:Math.min(100,pending/free*100||0); $('#capacityBar').style.width=`${pct}%`; $('#capacityBar').style.background=pending>free&&state.freeDisk!=null?'var(--bad)':'var(--accent)';
+ $('#brief').textContent=handoff();
+}
+function round(n){return Math.round(n*10)/10}
+function handoff(){if(!state.items.length)return'No items yet.';const lines=['DCS MODULE MUSTER',`Generated: ${new Date().toLocaleString()}`,''];state.items.forEach(x=>{const d=diagnose(x);lines.push(`[${status(x).toUpperCase()}] ${x.name} — ${x.type} / ${x.channel}`);lines.push(`Gates: entitled ${yn(x.owned)} | downloaded ${yn(x.downloaded)} | enabled ${yn(x.enabled)} | visible ${yn(x.visible)}`);lines.push(`Next: ${d.title}`);if(x.notes)lines.push(`Evidence: ${x.notes.replace(/\s+/g,' ').trim()}`);lines.push('')});return lines.join('\n')}
+function yn(v){return v?'YES':'NO'}
+function openForm(x){editingId=x?.id||null;$('#dialogTitle').textContent=x?'Edit content':'Add content';$('#name').value=x?.name||'';$('#type').value=x?.type||'Aircraft';$('#channel').value=x?.channel||'Standalone';$('#size').value=x?.size??0;$('#priority').value=x?.priority||'Next';$('#formNotes').value=x?.notes||'';$('#itemDialog').showModal();setTimeout(()=>$('#name').focus(),0)}
+function closeForm(){editingId=null;$('#itemDialog').close()}
+$('#addBtn').onclick=()=>openForm(); $('#editBtn').onclick=()=>openForm(selected()); $('#closeDialog').onclick=closeForm; $('#cancelDialog').onclick=closeForm;
+$('#itemForm').onsubmit=e=>{e.preventDefault();const data=new FormData(e.currentTarget), existing=state.items.find(x=>x.id===editingId);const item={id:editingId||id(),name:data.get('name').trim(),type:data.get('type'),channel:data.get('channel'),size:Number(data.get('size'))||0,priority:data.get('priority'),notes:data.get('formNotes').trim(),owned:existing?.owned||false,downloaded:existing?.downloaded||false,enabled:existing?.enabled||false,visible:existing?.visible||false};if(existing)Object.assign(existing,item);else state.items.push(item);state.selected=item.id;save();closeForm();render();toast(existing?'Item updated.':'Item added.')};
+$$('.stage').forEach(b=>b.onclick=()=>{const x=selected();if(!x)return;x[b.dataset.stage]=!x[b.dataset.stage];save();render()});
+$('#deleteBtn').onclick=()=>{const x=selected();if(!x||!confirm(`Delete “${x.name}” from this local roster?`))return;state.items=state.items.filter(i=>i.id!==x.id);state.selected=state.items[0]?.id||null;save();render();toast('Item deleted.')};
+$('#notes').oninput=()=>{clearTimeout(noteTimer);const x=selected();if(!x)return;x.notes=$('#notes').value;$('#noteSave').textContent='Saving…';noteTimer=setTimeout(()=>{save();$('#noteSave').textContent='Saved locally.';renderSummaryOnly()},250)};
+function renderSummaryOnly(){$('#brief').textContent=handoff()}
+$('#search').oninput=render;$('#filter').onchange=render;
+$('#setDisk').onclick=()=>{const v=$('#freeDisk').value;state.freeDisk=v===''?null:Math.max(0,Number(v)||0);save();render();toast('Disk headroom updated.')};
+$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(handoff());toast('Handoff copied.')}catch{const t=document.createElement('textarea');t.value=handoff();document.body.append(t);t.select();document.execCommand('copy');t.remove();toast('Handoff copied.')}};
+$('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`dcs-module-muster-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Backup exported.')};
+$('#importBtn').onclick=()=>$('#fileInput').click();$('#fileInput').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data.items))throw Error();if(!confirm(`Replace this roster with ${data.items.length} imported item(s)?`))return;state={...blank,...data,items:data.items.map(x=>({id:x.id||id(),name:String(x.name||'Unnamed content'),type:x.type||'Aircraft',channel:x.channel==='Steam'?'Steam':'Standalone',size:Number(x.size)||0,priority:x.priority||'Later',notes:String(x.notes||''),owned:!!x.owned,downloaded:!!x.downloaded,enabled:!!x.enabled,visible:!!x.visible}))};state.selected=state.items.some(x=>x.id===state.selected)?state.selected:state.items[0]?.id||null;save();render();toast('Backup imported.')}catch{alert('That file is not a valid Module Muster backup.')}finally{e.target.value=''}};
+$('#resetBtn').onclick=()=>{if(!state.items.length||!confirm('Clear the entire local roster and disk entry?'))return;state=structuredClone(blank);save();render();toast('Roster cleared.')};$('#printBtn').onclick=()=>window.print();
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#itemDialog').open)closeForm();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='n'){e.preventDefault();openForm()}});
+render();
+})();
+</script>
+</body>
+</html>
